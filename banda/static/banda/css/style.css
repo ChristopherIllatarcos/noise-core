@@ -1,0 +1,3280 @@
+/* NOISE CORE - OFFICIAL STYLE SHEET 
+   Estética: Death Metal / Deicide Style
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Creepster&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rubik+Mono+One&display=swap');
+
+/* Esto va al principio de tu CSS */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden; /* Evita que aparezca una barra de scroll horizontal */
+}
+
+/* Esto hará que el fondo sea uno solo para toda la página */
+body {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), 
+                      url('../img/fondo-textura.jpg') !important;
+    
+    background-repeat: no-repeat !important; /* NO MÁS CUADROS */
+    background-size: cover !important;    /* ESTIRA LA FOTO A TODA LA PANTALLA */
+    background-attachment: fixed !important; /* QUEDA PEGADO ATRÁS */
+    background-position: center top !important;
+    background-color: #000 !important;
+    
+    margin: 0 !important;
+    padding: 0 !important;
+}
+/* Matamos cualquier fondo repetido en las secciones */
+section, .hero-deicide, .seccion-banda-full, .video-section, .cartelera-section, #main-content {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+
+section {
+    display: block;
+    margin-top: -1px; /* Esto solapa las secciones por 1px para borrar costuras blancas */
+    padding: 60px 0; /* Ajusta el padding a tu gusto */
+}
+
+/* Asegúrate de que los contenedores hijos no tengan fondos que tapen al body */
+#main-content, .hero-deicide, .seccion-banda-full, .video-section, .cartelera-section {
+    background: transparent !important; 
+}
+
+/* --- 1. RESET & VARIABLES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --negro-puro: #000000;
+    --negro-trans: rgba(0, 0, 0, 0.9);
+    --rojo-sangre: #ff0000;
+    --rojo-oscuro: #800000;
+    --blanco-hueso: #eee;
+}
+
+/* 1. Forzamos el fondo al body (Asegúrate que la ruta sea correcta) */
+body {
+    background-color: #000;
+    color: var(--blanco-hueso);
+    font-family: 'Arial', sans-serif;
+    overflow-x: hidden;
+
+    /* --- FONDO DE CRÁNEOS AJUSTADO --- */
+    background-image: 
+        /* 1. Degradado más fuerte para que los cortes no se noten tanto */
+        linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9)), 
+        url('/static/banda/img/fondo-textura.jpg');
+
+    /* 2. Aumentamos el tamaño. Si 400px se ve cuadrado, sube a 800px o 1000px */
+    background-size: 800px; 
+    
+    background-attachment: fixed;
+    background-repeat: repeat;
+}
+
+/* IMPORTANTE: Tu logo central probablemente tiene un fondo negro sólido. 
+   Para que no se vea como un cuadrado negro sobre los cráneos, 
+   asegúrate de que la sección sea transparente */
+.hero-deicide, .logo-wrapper {
+    background: transparent !important;
+}
+
+/* 3. Opcional: Si quieres que el slider resalte, dale un toque de oscuridad */
+.slider-container {
+    background: rgba(0, 0, 0, 0.5); /* Solo un poco oscuro para que no tape los cráneos */
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* --- 2. NAV FLOTANTE (ESTILO DEICIDE) --- */
+.deicide-nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    max-width: 1100px;
+    background: var(--negro-trans);
+    border: 1px solid var(--rojo-oscuro);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+    border-radius: 50px;
+    z-index: 1000;
+    padding: 5px 0; 
+    backdrop-filter: blur(10px);
+    overflow: visible; 
+}
+
+
+/*------borrar si no funciona----------------------
+
+
+/* --- EFECTO DE BRILLO (INTERACCIÓN) --- */
+/* Esto no cambia el tamaño ni la posición, solo añade luz al pasar el mouse */
+
+/* 1. Brillo para la cápsula completa */
+/* --- BRILLO INTENSO PARA LA CÁPSULA (OVERDRIVE) --- */
+.deicide-nav:hover {
+    border-color: #ff0000 !important;
+    /* 4 capas de sombra para máxima intensidad */
+    box-shadow: 
+        0 0 10px #ff0000,           /* Brillo núcleo */
+        0 0 25px #ff0000,           /* Brillo medio */
+        0 0 45px rgba(255, 0, 0, 0.7), /* Resplandor exterior */
+        0 0 70px rgba(139, 0, 0, 0.4) !important; /* Aura profunda */
+    
+    background-color: rgba(10, 0, 0, 0.95) !important; /* Oscurece un poco más el fondo para que el brillo resalte */
+    transition: all 0.3s ease-in-out !important;
+}
+
+/* --- BRILLO INTENSO PARA LAS LETRAS --- */
+.nav-list li a:hover {
+    color: #fff !important; /* Mantenemos la letra blanca para que el aura roja la haga brillar más */
+    text-shadow: 
+        0 0 8px #ff0000, 
+        0 0 15px #ff0000, 
+        0 0 25px #ff0000 !important;
+}
+
+/* --- BRILLO INTENSO PARA EL LOGO CENTRAL --- */
+.nav-logo-center img:hover {
+    filter: drop-shadow(0 0 15px #ff0000) brightness(1.2) !important;
+    transform: scale(1.08) !important;
+}
+/* 3. Brillo para el logo central */
+.nav-logo-center img:hover {
+    filter: drop-shadow(0 0 10px #ff0000) !important;
+    transform: scale(1.05) !important;
+}
+
+
+/* 1. Definimos una ÚNICA animación de temblor violento */
+@keyframes metal-shake {
+    0% { transform: translate(0, 0) scale(1.1) rotate(0deg); }
+    20% { transform: translate(-2px, 1px) scale(1.1) rotate(-1deg); }
+    40% { transform: translate(2px, -1px) scale(1.1) rotate(1deg); }
+    60% { transform: translate(-3px, -2px) scale(1.1) rotate(-0.5deg); }
+    80% { transform: translate(2px, 2px) scale(1.1) rotate(0.5deg); }
+    100% { transform: translate(0, 0) scale(1.1) rotate(0deg); }
+}
+
+/* 2. Tu lista actualizada con el efecto */
+.nav-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px; 
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-list li a {
+    text-decoration: none;
+    color: var(--blanco-hueso);
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    /* Separa un poquito las letras de cada palabra */
+    letter-spacing: 2px; 
+    transition: 0.3s;
+    display: inline-block;
+}
+
+/* El efecto de temblor para los links normales */
+.nav-list a:hover {
+    color: var(--rojo-sangre);
+    text-shadow: 0 0 10px var(--rojo-sangre);
+    animation: metal-shake 0.15s infinite; /* Tiembla rápido e infinito */
+}
+
+/* 3. Logo Central (Noise Core) con temblor más pesado */
+.nav-logo-center a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+/* Estilo para la imagen del logo dentro del link */
+.nav-logo-center img {
+    height: 50px; 
+    width: auto;
+    display: block;
+    margin: 0 25px; 
+    
+    /* EL BRILLO: Usamos filter para imágenes transparentes */
+    filter: 
+        drop-shadow(0 0 10px var(--rojo-sangre)) 
+        drop-shadow(0 0 20px var(--rojo-oscuro));
+    
+    transition: 0.3s ease-in-out;
+}
+
+/* HOVER DEL LOGO: Brillo y Animación juntos */
+.nav-logo-center a:hover img {
+    filter: 
+        drop-shadow(0 0 20px var(--rojo-sangre)) 
+        drop-shadow(0 0 40px var(--rojo-sangre))
+        brightness(1.3);
+    
+    /* ACTIVAMOS EL TEMBLOR */
+    animation: metal-shake 0.12s infinite linear; 
+}
+
+/* --- 3. HERO SECTION (PORTADA) --- */
+.hero-deicide {
+    position: relative;
+    height: 100vh; /* Ocupa toda la pantalla */
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+/* El Video: estirado para cubrir todo el fondo */
+.video-bg-noisecore {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    /* CAMBIA ESTO: */
+    width: 100vw;  /* 100% del ancho de la ventana */
+    height: 100vh; /* 100% del alto de la ventana */
+    
+    /* MANTÉN ESTO (es lo que evita que se vea estirado): */
+    object-fit: cover; 
+    
+    z-index: 1;
+    filter: grayscale(80%) contrast(120%);
+}
+
+/* La capa negra para dar profundidad */
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Ajusta el 0.5 para más o menos oscuridad */
+    z-index: 2;
+}
+
+.logo-wrapper {
+    display: inline-block;
+    position: relative;
+    /* Ajusta estos números a tu gusto para la posición final */
+    margin-left: 60px;  /* Lo mueve a la derecha */
+    margin-top: 80px;   /* Lo baja en la pantalla */
+    z-index: 9999;
+    
+    /* Quitamos cualquier animación o transición que haya quedado */
+    transform: none !important; 
+    transition: none !important;
+    cursor: default; /* El cursor ya no cambia a "mano" */
+}
+
+.header-banda {
+    position: relative; /* O fixed, si lo quieres pegado arriba */
+    z-index: 1000; /* Un valor alto para el contenedor entero */
+}
+
+.nav-culto {
+    /* ... tus estilos existentes ... */
+    z-index: 10; /* Lo ponemos alto, pero no el más alto */
+}
+
+.hero-logo {
+    display: block;
+    transition: all 0.3s ease-in-out;
+}
+
+.hero-logo:hover {
+    filter: none !important;
+    transform: none !important;
+}
+.logo-wrapper:hover {
+    transform: scale(1.05) rotate(1deg);
+}
+
+/* Brillo rojo cuando pasas el mouse */
+.logo-wrapper:hover .hero-logo {
+    filter: drop-shadow(0 0 20px #ff0000) brightness(1.3) !important;
+    animation: pulse-logo 1.2s infinite ease-in-out !important;
+}
+
+@keyframes pulso-metal {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15); /* Se infla un 15% */
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+/* El lienzo de los rayos */
+canvas {
+    position: absolute;
+    top: -50px; /* Un poco más grande que el logo para que los rayos salgan */
+    left: -50px;
+    pointer-events: none; /* Para que el mouse pase a través del rayo */
+    z-index: 1;
+}
+
+/* Animación opcional de "respiración" de la luz */
+@keyframes pulso-rojo {
+    from {
+        filter: drop-shadow(0 0 10px #ff0000) drop-shadow(0 0 20px #8b0000) brightness(1.1);
+        transform: scale(1);
+    }
+    to {
+        filter: drop-shadow(0 0 15px #ff0000) drop-shadow(0 0 40px #ff4d4d) brightness(1.3);
+        transform: scale(1.03); /* Crece un pelito */
+    }
+}
+/* --- 4. SECCIÓN DE FOTO DE GRUPO (POSESIÓN) --- */
+.main-photo-section {
+    width: 100%;
+    display: flex;           /* Activa el modo flexible */
+    justify-content: center; /* Centra la imagen horizontalmente */
+    align-items: center;     /* Centra verticalmente si hay espacio */
+    background: #000;        /* Fondo negro para que no se vean bordes raros */
+    margin: 20px 0;          /* Espacio arriba y abajo para que respire */
+    padding: 0;
+    overflow: hidden;
+}
+
+.photo-frame {
+    width: 100%;
+    max-width: 750px;
+    border: 1px solid #220000;
+    overflow: hidden;
+    box-shadow: 0 0 15px #000;
+    transition: 0.4s ease;
+    cursor: crosshair;
+    z-index: 2; 
+}
+
+.img-possessed {
+    max-width: 100%;         /* No deja que la foto se salga de la pantalla */
+    height: auto;            /* Mantiene la proporción original */
+    display: block;
+    
+    /* --- RESET TOTAL DE EFECTOS --- */
+    filter: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+.img-possessed:hover {
+    filter: none !important;
+    transform: none !important;
+}
+
+.photo-frame:hover .img-possessed {
+    filter: grayscale(0%) brightness(1.1) contrast(110%) drop-shadow(0 0 15px var(--rojo-sangre));
+    animation: rage 0.2s infinite;
+}
+
+/* --- LOGOS LATERALES (RELLENO DE ESPACIOS) --- */
+.main-photo-section::before,
+.main-photo-section::after {
+    content: "";
+    position: absolute;
+    width: 280px; 
+    height: 280px;
+    background-image: url('/static/banda/img/portada.png'); 
+    background-size: contain;
+    background-repeat: no-repeat;
+    filter: grayscale(100%) brightness(0.2) sepia(100%) hue-rotate(-50deg) saturate(5);
+    opacity: 0.2;
+    transition: all 0.6s ease-in-out;
+    z-index: 1;
+}
+
+.main-photo-section::before {
+    left: 2%;
+    transform: rotate(-15deg);
+}
+
+.main-photo-section::after {
+    right: 2%;
+    transform: rotate(15deg) scaleX(-1);
+}
+
+.main-photo-section:hover::before,
+.main-photo-section:hover::after {
+    opacity: 0.6;
+    filter: grayscale(0%) brightness(0.7) drop-shadow(0 0 20px var(--rojo-sangre));
+    transform: rotate(0deg) scale(1.1);
+}
+
+/* --- 5. SECCIÓN INTEGRANTES --- */
+/* 1. Mantenemos el espacio de la cartelera */
+.cartelera-section {
+    padding-top: 140px !important; /* Espacio para el menú flotante */
+    width: 100%;
+    display: block;
+    text-align: center;
+}
+
+
+/* 2. AJUSTAMOS LA SECCIÓN DE MIEMBROS / VIDEOS */
+.members-section {
+    /* Cambiamos el 100px por 160px para que baje igual que la cartelera */
+    padding: 160px 0 100px 0 !important; 
+    text-align: center;
+}
+
+/* 3. EL TÍTULO (Para que no esté pegado al borde del contenedor) */
+.title-metal {
+    font-family: 'Metal Mania', cursive;
+    font-size: 3.5rem;
+    color: #ff0000 !important;
+    text-shadow: 0 0 15px #ff0000, 0 0 30px #8b0000;
+    text-transform: uppercase;
+    letter-spacing: 8px;
+    margin-bottom: 50px;
+    display: block;
+}
+
+.members-flex {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.member-card {
+    width: 300px;
+    filter: grayscale(100%) brightness(0.7);
+    border: 1px solid #1a1a1a;
+    transition: 0.5s ease;
+}
+
+.member-card:hover {
+    filter: grayscale(0%) brightness(1);
+    border-color: var(--rojo-sangre);
+    transform: translateY(-10px);
+}
+
+/* --- 6. ANIMACIONES --- */
+@keyframes rage {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(1px, -1px); }
+    50% { transform: translate(-1px, 1px); }
+    100% { transform: translate(0, 0); }
+}
+
+@keyframes tremor {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(1.5px, 1.5px); }
+    50% { transform: translate(-1.5px, -1.5px); }
+    100% { transform: translate(0, 0); }
+}
+
+/* --- Efecto de Brillo Rojo y Vibración para la Foto --- */
+
+/* 1. Estado Normal de la Foto */
+/* --- EFECTO DE RESPLANDOR ROJO PARA LA BANDA --- */
+
+.img-possessed {
+    width: 100%;
+    max-width: 750px; /* Ajusta según el tamaño que quieras */
+    display: block;
+    filter: grayscale(100%) brightness(0.7) contrast(130%);
+    transition: all 0.4s ease-in-out;
+    z-index: 2;
+    position: relative;
+    cursor: crosshair;
+}
+
+/* Cuando el mouse entra a la sección, la foto cobra vida */
+.main-photo-section:hover .img-possessed {
+    filter: grayscale(0%) brightness(1.1) contrast(110%) 
+            drop-shadow(0 0 20px var(--rojo-sangre)) 
+            drop-shadow(0 0 40px var(--rojo-oscuro));
+    animation: rage 0.2s infinite; /* Usa la animación que ya tienes al final de tu CSS */
+    transform: scale(1.02);
+}
+
+/* 3. La Animación de Sacudida (Rage Shiver) */
+@keyframes rage-shiver {
+    0% { transform: scale(1.03) translate(0, 0); }
+    25% { transform: scale(1.03) translate(1px, -1px); }
+    50% { transform: scale(1.03) translate(-1px, 1px); }
+    75% { transform: scale(1.03) translate(1px, 1px); }
+    100% { transform: scale(1.03) translate(0, 0); }
+}
+
+/* --- 7. SECCIÓN VIDEO --- */
+.video-section {
+    padding: 100px 20px;
+    background: radial-gradient(circle, #0a0000 0%, #000 90%);
+    text-align: center;
+}
+
+.video-container {
+    position: relative;
+    width: 90%;
+    max-width: 900px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9; /* Mantiene la proporción de YouTube */
+    border: 2px solid var(--rojo-oscuro);
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.2);
+    transition: 0.5s ease;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    filter: grayscale(20%) contrast(110%);
+}
+
+/* Efecto al pasar el mouse por el video */
+.video-container:hover {
+    border-color: var(--rojo-sangre);
+    box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+    transform: scale(1.01);
+}
+
+.video-container:hover iframe {
+    filter: grayscale(0%) contrast(100%);
+}
+
+/* --- 8. FOOTER - EL ABISMO FINAL --- */
+/* ==========================================================================
+   FOOTER - EL ABISMO FINAL (ESTILO NOISE CORE)
+   ========================================================================== */
+
+.footer-deicide {
+    background: linear-gradient(to top, #100000 0%, #000 100%);
+    padding: 60px 20px 40px; /* Un poco más de aire */
+    border-top: 2px solid var(--rojo-oscuro); /* Un borde más sólido */
+    text-align: center;
+    position: relative;
+    /* Un ligero resplandor rojo que sale hacia arriba */
+    box-shadow: 0 -10px 40px rgba(255, 0, 0, 0.2);
+    overflow: hidden; /* Para la vibración */
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 1. EL NOMBRE: BRILLO Y TEMBLOR */
+.footer-logo {
+    text-align: center;
+    padding: 30px 0;
+}   
+
+.footer-logo img {
+    height: 120px; /* Un poco más grande que en el nav para que luzca el arte */
+    width: auto;
+    filter: 
+        drop-shadow(0 0 15px var(--rojo-oscuro))
+        drop-shadow(0 0 5px #000);
+    transition: all 0.5s ease;
+}
+
+/* Efecto al pasar el mouse en el footer */
+.footer-logo a:hover img {
+    filter: 
+        drop-shadow(0 0 25px var(--rojo-sangre))
+        drop-shadow(0 0 10px #ff0000);
+    transform: scale(1.05); /* Un crecimiento sutil */
+}
+
+.footer-logo a {
+    font-family: 'Metal Mania', cursive;
+    font-size: 3rem; /* Más grande e imponente */
+    color: var(--rojo-sangre) !important; /* Rojo puro por defecto */
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    transition: 0.3s ease-in-out;
+    display: inline-block; /* Necesario para la animación */
+    
+    /* CAPAS DE BRILLO PERMANENTE (Neon Gore Effect) */
+    text-shadow: 
+        0 0 10px var(--rojo-sangre), 
+        0 0 20px var(--rojo-oscuro),
+        0 0 5px #000;
+}
+
+/* Al pasar el cursor, el nombre brilla aún más y tiembla */
+.footer-logo a:hover {
+    color: #fff !important; /* Cambia a blanco para resaltar el brillo */
+    text-shadow: 
+        0 0 10px var(--rojo-sangre), 
+        0 0 30px var(--rojo-sangre), 
+        0 0 60px var(--rojo-sangre),
+        0 0 10px var(--rojo-sangre);
+    transform: scale(1.05); /* Crece un poquito */
+    
+    /* ANIMACIÓN DE TEMBLOR (Tremor) */
+    animation: rage-tremor 0.2s infinite ease-in-out;
+}
+
+/* 2. TEXTO DE UBICACIÓN Y AÑO: MÁS CLARO */
+.footer-motto {
+    letter-spacing: 4px;
+    font-size: 0.8rem;
+    margin-top: 15px;
+    color: #eee; /* Gris muy claro, casi blanco */
+    font-family: 'Courier New', monospace; /* Toque crudo */
+    text-transform: uppercase;
+    user-select: none; /* No se puede seleccionar */
+}
+
+/* 3. ICONOS SOCIALES: MÁS CLAROS Y BRILLANTES */
+.social-links {
+    margin: 40px 0;
+    display: flex;
+    justify-content: center;
+    gap: 30px; /* Más separación */
+}
+
+.social-links a {
+    color: #fff !important; /* Blanco puro para máxima claridad */
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: 0.3s ease-in-out;
+    text-shadow: 0 0 2px rgba(255, 255, 255, 0.5); /* Un sutil brillo blanco */
+}
+
+/* Efecto al pasar el mouse por los enlaces sociales */
+.social-links a:hover {
+    color: var(--rojo-sangre) !important; /* Cambia a rojo puro */
+    text-shadow: 0 0 10px var(--rojo-sangre); /* Brillo rojo intenso */
+    transform: translateY(-5px); /* Se levanta un poco */
+}
+
+/* 4. COPYRIGHT: MÁS CLARO */
+.footer-bottom {
+    margin-top: 60px;
+    border-top: 1px solid #222; /* Borde muy oscuro */
+    padding-top: 30px;
+    font-size: 0.65rem;
+    color: #bbb; /* Gris medio, legible pero no invasivo */
+    letter-spacing: 1.5px;
+}
+
+/* ==========================================================================
+   ANIMACIONES (TREMOR & RAGE)
+   ========================================================================== */
+
+/* Animación de Temblor Rápido (Rage Tremor) */
+@keyframes rage-tremor {
+    0% { transform: translate(0, 0) scale(1.05); }
+    10% { transform: translate(-1.5px, 1px) rotate(-1deg) scale(1.05); }
+    20% { transform: translate(1px, -1.5px) rotate(1deg) scale(1.05); }
+    30% { transform: translate(-1px, -1px) scale(1.05); }
+    40% { transform: translate(1px, 1px) rotate(-1deg) scale(1.05); }
+    50% { transform: translate(-1.5px, -1px) scale(1.05); }
+    60% { transform: translate(1px, 1.5px) rotate(1deg) scale(1.05); }
+    70% { transform: translate(-1px, 1px) scale(1.05); }
+    80% { transform: translate(1px, -1px) rotate(-1deg) scale(1.05); }
+    90% { transform: translate(1.5px, 1px) scale(1.05); }
+    100% { transform: translate(0, 0) rotate(0) scale(1.05); }
+}
+
+/* --- ESTILO DE ICONOS SOCIALES --- */
+.social-links {
+    margin: 40px 0;
+    display: flex;
+    justify-content: center;
+    gap: 40px; /* Más espacio entre iconos */
+}
+
+.social-links a {
+    color: #ffffff !important; /* Blanco puro para máxima claridad */
+    font-size: 2rem; /* Tamaño grande para los iconos */
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+/* Efecto al pasar el mouse (Hover) */
+.social-links a:hover {
+    color: var(--rojo-sangre) !important; /* Cambia a rojo Noise Core */
+    transform: translateY(-10px) scale(1.2); /* Sube y crece un poco */
+    text-shadow: 
+        0 0 10px var(--rojo-sangre), 
+        0 0 20px var(--rojo-sangre); /* Brillo intenso */
+}
+
+/* Color específico por red al hacer hover (Opcional pero recomendado) */
+.social-links a:hover .fa-facebook-f { filter: drop-shadow(0 0 10px #1877F2); }
+.social-links a:hover .fa-instagram { filter: drop-shadow(0 0 10px #E1306C); }
+.social-links a:hover .fa-spotify { filter: drop-shadow(0 0 10px #1DB954); }
+
+/* Contenedor Principal de Contacto */
+/* static/banda/css/style.css */
+
+.contact-page-wrapper {
+    padding-top: 150px !important; /* Espacio para que respire bajo el menú */
+    padding-bottom: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.contact-page-wrapper .title-metal {
+    margin-top: 0 !important;
+    margin-bottom: 40px !important;
+    text-align: center;
+}
+
+/* Agrega esto y úsalo en lugar de crear un wrapper por cada página */
+.page-ritual-container {
+    padding-top: 140px !important;
+    padding-bottom: 100px;
+    min-height: 100vh;
+}
+
+/* El contenedor del formulario con el resplandor REFORZADO */
+.contact-container {
+    background: rgba(10, 10, 10, 0.7); /* Transparencia para ver a la banda */
+    padding: 40px;
+    border: 2px solid #ff0000; /* Borde rojo sólido */
+    width: 90%;
+    max-width: 500px; 
+    border-radius: 8px;
+
+    /* REFUERZO DE BRILLO: Añadimos más capas para que resalte sobre la foto */
+    box-shadow: 
+        0 0 20px 5px rgba(255, 0, 0, 0.7),  /* Brillo externo fuerte */
+        0 0 40px 2px rgba(139, 0, 0, 0.4),  /* Aura roja más ancha */
+        inset 0 0 15px rgba(255, 0, 0, 0.3); /* Brillo interno */
+    
+    /* Desenfoque para legibilidad */
+    backdrop-filter: blur(6px); 
+    -webkit-backdrop-filter: blur(6px); /* Soporte para Safari */
+    
+    transition: all 0.3s ease;
+}
+
+/* Brillo extra cuando pasas el mouse */
+.contact-container:hover {
+    box-shadow: 
+        0 0 35px 10px rgba(255, 0, 0, 0.9), 
+        0 0 60px 5px rgba(139, 0, 0, 0.5);
+    transform: scale(1.01); /* Un pequeño pulso */
+}
+
+/* Estilo de los inputs y textarea */
+.dark-form .form-group {
+    margin-bottom: 25px;
+}
+
+.dark-form input, 
+.dark-form textarea {
+    width: 100%;
+    padding: 15px;
+    background: #1a1a1a; /* Gris muy oscuro */
+    border: 1px solid #333; /* Borde sutil */
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1rem;
+    text-transform: uppercase;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.dark-form input::placeholder,
+.dark-form textarea::placeholder {
+    color: #666;
+}
+
+.dark-form input:focus, 
+.dark-form textarea:focus {
+    border-color: #ff0000;
+    outline: none;
+    background: #0d0d0d; /* Fondo aún más oscuro al escribir */
+    /* Resplandor rojo en el input activo */
+    box-shadow: 0 0 10px 2px rgba(255, 0, 0, 0.5); 
+}
+
+/* El botón de sacrificio */
+.btn-sacrifice {
+    width: 100%;
+    padding: 18px;
+    background: #8b0000; /* Rojo sangre oscuro base */
+    color: white;
+    border: 1px solid #440000;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    letter-spacing: 3px;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+}
+
+.btn-sacrifice:hover {
+    background: #ff0000; /* Rojo puro al pasar mouse */
+    border-color: #ffaaaa; /* Borde más claro para contraste */
+    box-shadow: 0 0 20px 5px rgba(255, 0, 0, 0.7); /* Brillo externo del botón */
+    transform: translateY(-2px); /* Pequeño salto hacia arriba */
+}
+
+
+
+.title-metal {
+    font-family: 'Metal Mania', cursive;
+    font-size: 3.5rem;
+    color: #ff0000 !important; 
+    text-shadow: 0 0 15px #ff0000, 0 0 30px #8b0000;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 8px;
+    
+    width: 100%; /* Ocupa todo el ancho para centrar el texto */
+    margin-bottom: 50px; /* Espacio con las fotos */
+    display: block;
+}
+.title-metal:hover {
+    transform: scale(1.1);
+    animation: metal-shake 0.1s infinite linear;
+    cursor: pointer;
+    color: #ff3333 !important; /* Rojo más brillante al tocarlo */
+}
+
+/* --- ESTO ARREGLA EL CONTENEDOR PRINCIPAL SIN ACHICAR VIDEOS --- */
+.music-page-wrapper {
+    /* Ajusta este valor (ej: de 150px a 100px) hasta que quede donde te guste */
+    padding-top: 130px !important; 
+    padding-bottom: 20px;
+    margin-bottom: 0 !important;
+}
+
+.music-page-wrapper .title-metal {
+    margin-top: 0 !important;
+    margin-bottom: 40px;
+}
+
+/* Esto asegura que el primer h1 de la página no tenga espacio extra arriba */
+section h1.title-metal:first-child {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* Ajuste para que en celulares no se vea tan gigante y pegado */
+@media (max-width: 768px) {
+    .title-metal {
+        font-size: 2.5rem;
+        padding-top: 60px;
+    }
+}
+
+/* Ajuste opcional para móviles para que no se vea gigante */
+@media (max-width: 768px) {
+    .title-metal {
+        font-size: 2.5rem;
+    }
+}
+
+/* Animación de Temblor (Shake) */
+@keyframes metal-shake {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    20% { transform: translate(-2px, 1px) rotate(-1deg); }
+    40% { transform: translate(-2px, -1px) rotate(1deg); }
+    60% { transform: translate(2px, 1px) rotate(-1deg); }
+    80% { transform: translate(2px, -1px) rotate(1deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* En tu static/banda/css/style.css */
+
+.music-page-wrapper {
+    /* ... (resto de tu código anterior) ... */
+    
+    /* Fondo que usa la textura elegida */
+    background-image: url('../img/fondo.png');
+    background-size: cover; /* Para que cubra todo */
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* Añadimos un degradado radial para que el centro sea la textura y se pierda a negro puro */
+    /* Esto es CLAVE para que no distraiga y se fusione bien */
+    background: radial-gradient(circle at center, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 1) 70%), 
+                url('../img/fondo.png');
+    
+    background-attachment: fixed; /* Opcional: para que el fondo no se mueva al hacer scroll */
+    background-color: #000; /* Respaldo de color negro puro */
+}
+
+.video-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 50px; /* Espacio entre los marcos oxidados */
+    width: 95%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-bottom: 80px;
+}
+.video-item {
+    flex: 0 0 600px !important; /* FORZAMOS el ancho a 600px para que sean grandes */
+    max-width: 90%; /* Para que no se salga en pantallas chicas */
+    background: rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    border: 2px solid #444; /* El borde metalero */
+}
+
+.video-item:hover {
+    transform: translateY(-5px) scale(1.02);
+    /* El brillo externo se intensifica */
+    box-shadow: 
+        inset 0 0 30px rgba(255, 0, 0, 0.6),
+        0 15px 40px rgba(255, 0, 0, 0.3);
+}
+
+.video-item {
+    /* ... (resto del código anterior) ... */
+    
+    /* Reemplaza el radial-gradient por una textura si la tienes */
+    background-image: url('../img/textura_podrida.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.video-subtitle {
+    font-family: 'Metal Mania', cursive;
+    color: #ff0000;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+.video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* Relación de aspecto 16:9 */
+    height: 0;
+    overflow: hidden;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Contenedor principal del álbum */
+.album-section {
+    margin-top: 0 !important;
+    padding-top: 20px !important; /* Menos espacio arriba de 'Escucha nuestro material' */
+}
+
+.album-container {
+    display: flex;
+    flex-wrap: wrap;
+    background: rgba(0, 0, 0, 0.85); /* Fondo oscuro semitransparente */
+    border: 3px solid #440000;
+    padding: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+    gap: 40px;
+    align-items: center;
+}
+
+/* Estilo de la portada */
+.album-cover {
+    flex: 0 0 350px;
+    border: 2px solid #8b0000;
+    box-shadow: 0 0 40px rgba(255, 0, 0, 0.2);
+}
+
+.album-cover img {
+    width: 100%;
+    display: block;
+}
+
+/* --- EFECTOS INTERACTIVOS PARA EL ÁLBUM --- */
+
+/* El contenedor principal se ilumina y se levanta */
+.album-container {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: default;
+}
+
+.album-container:hover {
+    border-color: #ff0000; /* El borde se enciende en rojo vivo */
+    background: rgba(10, 0, 0, 0.95); /* Se vuelve un poco más sólido */
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.4), 
+                inset 0 0 20px rgba(139, 0, 0, 0.2);
+    transform: translateY(-5px); /* Pequeño salto hacia arriba */
+}
+
+/* La portada del disco cobra vida */
+.album-cover {
+    transition: all 0.6s ease;
+    filter: grayscale(60%) brightness(0.8); /* Empieza apagada */
+}
+
+.album-container:hover .album-cover {
+    filter: grayscale(0%) brightness(1.1); /* Recupera color y brillo */
+    border-color: #ff0000;
+    box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+    transform: scale(1.02); /* Crece apenas un poco */
+}
+
+/* Efecto para los reproductores de audio dentro del disco */
+audio {
+    transition: all 0.3s ease;
+    opacity: 0.8;
+}
+
+.track-item:hover audio {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px #ff0000);
+}
+
+/* El nombre de la canción también resalta */
+.track-name {
+    transition: color 0.3s ease;
+}
+
+.track-item:hover .track-name {
+    color: #ff0000 !important;
+    text-shadow: 0 0 8px rgba(255, 0, 0, 0.6);
+}
+
+/* Lista de pistas */
+.tracklist {
+    flex: 1;
+    min-width: 300px;
+}
+
+.track-item {
+    display: flex;
+    flex-direction: column; /* Cambiado a columna para que el audio quede abajo del nombre */
+    padding: 15px 0;
+    border-bottom: 1px solid #330000;
+    gap: 10px;
+}
+
+.track-info {
+    display: flex;
+    align-items: center;
+}
+
+.track-number {
+    color: #ff0000;
+    font-family: 'Eater', cursive;
+    font-size: 1.2rem;
+    margin-right: 15px;
+}
+
+.track-name {
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Tuneando el reproductor nativo */
+audio {
+    width: 100%;
+    height: 35px;
+    filter: invert(100%) hue-rotate(180deg) brightness(1.5); /* Esto lo vuelve oscuro y rojizo */
+}
+
+@media (max-width: 700px) {
+    .video-item {
+        flex: 0 0 100% !important;
+    }
+}
+
+/* Responsivo para celulares */
+@media (max-width: 768px) {
+    .album-container {
+        flex-direction: column;
+        padding: 15px;
+    }
+    .album-cover {
+        flex: 0 0 100%;
+        max-width: 300px;
+    }
+}
+
+/* Contenedor de la cuadrícula */
+.cartelera-grid {
+    display: grid !important;
+    
+    /* TRUCO MAESTRO: 
+       Crea columnas de MINIMO 400px. Si no caben 3, pone 2. 
+       Así nunca se verán pequeñas. */
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)) !important;
+    
+    gap: 40px; /* Espacio generoso entre marcos */
+    width: 95%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-bottom: 100px;
+    justify-content: center;
+}
+
+/* El marco de cada foto */
+.cartelera-item {
+    width: 100% !important;
+    display: flex;
+    justify-content: center;
+}
+
+.cartelera-item .img-infernal {
+    width: 100% !important;
+    height: 350px !important; /* Altura fija para todas las fotos */
+    object-fit: cover !important; /* Evita que se deformen */
+    border: 3px solid var(--rojo-oscuro);
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+}
+
+/* La imagen con filtro base */
+.img-infernal {
+    width: 100% !important;
+    height: 450px !important; /* Altura grande para que luzcan */
+    object-fit: cover !important; /* No se deforman */
+    border: 3px solid var(--rojo-oscuro);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+    transition: transform 0.3s ease;
+}
+
+.img-infernal:hover {
+    transform: scale(1.02);
+    border-color: #ff0000;
+}
+
+@media (max-width: 600px) {
+    .cartelera-grid {
+        grid-template-columns: 1fr !important; /* Una sola columna en el cel */
+    }
+    .img-infernal {
+        height: 300px !important; /* Un poco más bajas en el cel */
+    }
+}
+/* --- EL EFECTO INFERNAL AL PASAR EL CURSOR (HOVER) --- */
+
+.cartelera-item:hover {
+    border-color: #ff0000;
+    transform: scale(1.05); /* Un pequeño salto hacia adelante */
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.7), 0 0 50px rgba(139, 0, 0, 0.4);
+    z-index: 10;
+}
+
+.cartelera-item:hover .img-infernal {
+    filter: grayscale(0%) contrast(1.1) brightness(1.1); /* Recupera el color y brilla */
+}
+
+/* Efecto de resplandor rojo en el borde */
+.cartelera-item::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+    pointer-events: none;
+}
+
+.cartelera-item:hover::after {
+    border: 2px solid #ff0000;
+    box-shadow: inset 0 0 15px #ff0000;
+} 
+
+.music-grid, .video-gallery {
+    display: flex !important; /* Volvemos a Flex para videos */
+    justify-content: center !important;
+    flex-wrap: wrap; /* Bajarán si no caben */
+    gap: 40px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Aseguramos el tamaño gigante de los marcos oxidados de los videos */
+.music-grid .video-card, .video-gallery .video-card {
+    flex: 0 0 auto !important; /* Evitamos que se achiquen */
+    width: 500px !important; /* Tamaño gigante original */
+    max-width: 90%;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .cartelera-grid {
+        grid-template-columns: 1fr !important; /* 1 columna en celulares */
+    }
+}
+
+
+@media (max-width: 900px) {
+    .cartelera-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas en tablets */
+    }
+}
+
+@media (max-width: 600px) {
+    .cartelera-grid {
+        grid-template-columns: 1fr; /* 1 columna en celulares */
+    }
+}
+
+/* Efecto para el Video Destacado del Index */
+.video-featured-hover {
+    transition: all 0.5s ease;
+    border: 2px solid #333;
+}
+
+.video-featured-hover:hover {
+    border-color: #ff0000;
+    transform: scale(1.01);
+    box-shadow: 0 0 40px rgba(255, 0, 0, 0.6);
+}
+
+/* Para que el título también reaccione */
+.video-section:hover .title-metal {
+    color: #ff0000;
+    text-shadow: 0 0 15px #ff0000;
+    transition: all 0.5s ease;
+}
+
+/* Esto hace que la sección ignore cualquier margen de los lados */
+.main-photo-section {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    line-height: 0; /* Elimina espacio fantasma abajo */
+    background: #000;
+    overflow: hidden;
+}
+
+/* La imagen "poseída" ahora domina la pantalla */
+.img-possessed {
+    width: 100% !important;
+    height: auto !important;
+    display: block;
+    object-fit: cover; /* Si la pantalla es muy ancha, se ajusta sin estirarse */
+    filter: grayscale(100%) contrast(1.2);
+    transition: all 0.6s ease;
+}
+
+/* El efecto de brillo infernal al pasar el mouse */
+.img-possessed:hover {
+    filter: grayscale(0%) brightness(1.1) contrast(1.1);
+    box-shadow: inset 0 0 100px #ff0000; /* Resplandor interno */
+}
+
+/* Este es el truco maestro para ocupar el 100% real del navegador */
+.section-full-bleed {
+    width: 100vw; /* Ocupa el 100% del ancho de la ventana */
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    line-height: 0;
+    overflow: hidden;
+}
+
+.img-possessed {
+    width: 100% !important;
+    height: auto !important;
+    display: block;
+    object-fit: cover;
+    /* Mantenemos tu estilo oscuro */
+    filter: grayscale(100%) contrast(1.1);
+    transition: filter 0.5s ease;
+}
+
+.img-possessed:hover {
+    filter: grayscale(0%) brightness(1.1);
+}
+
+/* --- EL ESCENARIO (EL CONTENEDOR) --- */
+.seccion-banda-full {
+    width: 100vw;
+    height: 80vh; 
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    overflow: hidden; /* Escondemos las fotos que vienen en camino */
+    background: #111; /* Fondo oscuro tipo club */
+    display: flex;
+    align-items: center; /* Centra las cartas verticalmente */
+}
+
+.slider-container {
+    display: flex;
+    gap: 30px; 
+    padding: 20px;
+    height: 100%;
+    
+    /* CAMBIO CLAVE: Quitamos el ancho fijo y dejamos que crezca al infinito */
+    width: fit-content; 
+    min-width: 200%; /* Forzamos a que siempre sea más ancho que la pantalla */
+    
+    animation: desfile-banda 40s linear infinite;
+    will-change: transform; /* Esto ayuda a que el navegador lo mueva más suave */
+}
+
+@keyframes desfile-banda {
+    0% { 
+        transform: translateX(0); 
+    }
+    100% { 
+        /* En lugar de -50%, usamos una medida que se adapte al contenido real */
+        transform: translateX(calc(-100% / 2)); 
+    }
+}
+/* --- LAS DIAPOSITIVAS --- */
+.slide-item img {
+    width: 100%;
+    height: 100%;
+    
+    /* ESTA ES LA CIRUGÍA */
+    /* Llena todo el espacio, pero corta lo que sobre */
+    object-fit: cover; 
+    
+    /* Centra la foto para que el corte sea parejo arriba/abajo */
+    object-position: center; 
+}
+
+.slide-item {
+    flex-shrink: 0; /* ¡VITAL! Evita que el navegador "apriete" las fotos para que quepan */
+    height: 90%;
+    width: auto;
+    background: #000;
+    border-radius: 10px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+}
+
+.slide-item.active {
+    opacity: 1 !important;
+    z-index: 2;
+}
+
+/* --- LA MAGIA: ADAPTACIÓN REAL --- */
+.slide-item img {
+    height: 100%; /* Ocupa todo el alto de la carta */
+    width: auto; /* Mantiene su forma original */
+    object-fit: contain;
+    display: block;
+}
+
+@keyframes desfile-banda {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } /* Ajusta según cuántas fotos tengas */
+}
+
+
+/* IMPORTANTE: Evita que aparezca una barra abajo por el 100vw */
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* CONTENEDOR DEL PRELOADER */
+/* EL CONTENEDOR (OBLIGATORIO QUE SEA 100VW) */
+#preloader-ritual {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw !important; /* Ocupa todo el ancho del monitor */
+    height: 5px;
+    background: rgba(0, 0, 0, 0.5); /* Un fondo oscuro sutil */
+    z-index: 999999 !important; /* Por encima de la navbar */
+    pointer-events: none;
+}
+
+/* LA BARRA QUE SE MUEVE */
+#barra-progreso {
+    width: 0%;
+    height: 100%;
+    background: #ff0000;
+    /* BRILLO INTENSO: Tres capas de sombra para que se vea como neon */
+    box-shadow: 0 0 10px #ff0000, 
+                0 0 20px #ff0000, 
+                0 0 30px #ff0000;
+    transition: width 0.4s ease-out;
+}
+
+/* CLASE PARA DESVANECER CUANDO TERMINE */
+.ritual-terminado {
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s ease;
+}
+
+/* --- ESTILO TERRORÍFICO DEL BOTÓN --- */
+/* --- BOTÓN REDONDO DEL ABISMO --- */
+#btn-subir-abismo {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #000;      /* Negro abismo */
+    color: #ff0000;         /* Rojo sangre */
+    border: 2px solid #ff0000;
+    
+    /* EL CAMBIO CLAVE: 50% lo hace círculo */
+    width: 70px;            
+    height: 70px;           
+    border-radius: 50%;     
+    
+    cursor: pointer;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Centra todo el contenido */
+    transition: all 0.3s ease;
+    
+    /* BRILLO CIRCULAR */
+    box-shadow: 0 0 15px #ff0000;
+}
+
+/* EL ICONO DE LA FLECHA */
+#btn-subir-abismo i {
+    font-size: 1.4rem;
+    margin-bottom: 2px;
+}
+
+/* EL TEXTO EATER */
+#btn-subir-abismo span {
+    font-size: 0.6rem;
+    font-family: 'Eater', cursive; 
+    letter-spacing: 1px;
+}
+
+/* --- ANIMACIÓN DE TEMBLOR RÁPIDO --- */
+@keyframes shake-terror {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(2px, -2px) rotate(1deg); }
+    50% { transform: translate(-2px, 2px) rotate(-1deg); }
+    75% { transform: translate(2px, 2px) rotate(1deg); }
+    100% { transform: translate(0, 0); }
+}
+
+/* --- HOVER: EXPLOSIÓN DE ROJO --- */
+#btn-subir-abismo:hover {
+    background: #ff0000;
+    color: #000;
+    box-shadow: 0 0 30px #ff0000, 0 0 60px #ff0000;
+    animation: shake-terror 0.15s infinite; /* Temblor más frenético */
+}
+
+/* LOGICA DE APARICIÓN */
+#btn-subir-abismo.oculto {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0); /* Desaparece encogiéndose */
+}
+
+#btn-subir-abismo.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.visceras-section {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), 
+                      url('../img/fondo-textura.jpg'); /* Ruta relativa a tu carpeta img */
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    padding: 150px 20px 100px 20px;
+    text-align: center;
+}
+.fanzine-img-wrapper {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+}
+
+.fanzine-tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #ff0000;
+    color: #000;
+    padding: 5px 10px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+.title-metal {
+    margin-top: 0 !important;
+    margin-bottom: 30px !important;
+}
+
+@keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+}
+
+/* --- SECCIÓN VÍSCERAS --- */
+.visceras-section {
+    text-align: center; /* Esto centra los textos hijos */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.subtitle-fanzine {
+    color: #ff0000;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 60px;
+}
+
+/* La animación que hace el parpadeo siniestro */
+@keyframes flicker {
+    0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+        opacity: 0.99;
+        text-shadow: 0 0 8px rgba(255, 0, 0, 0.6);
+    }
+    20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+        opacity: 0.4;
+        text-shadow: none;
+    }
+}
+
+.subtitle-fanzine:hover {
+    color: #ff0000;
+    text-shadow: 2px 2px 0px #000, -2px -2px 0px #000, 0 0 20px #ff0000;
+    letter-spacing: 8px; /* El texto se expande como si gritara */
+    transition: 0.5s;
+    cursor: help; /* Cambia el puntero a un signo de interrogación */
+}
+
+.title-metal {
+    font-family: 'Metal Mania', cursive;
+    color: #ff0000;
+    text-align: center;
+    font-size: 3.5rem;
+}
+
+
+/* GRID DE NOTICIAS */
+.fanzine-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.fanzine-item {
+    background: rgba(10, 10, 10, 0.9);
+    border: 1px solid #222;
+    overflow: hidden;
+    transition: 0.3s;
+    text-align: left;
+}
+
+.fanzine-item:hover {
+    border-color: #ff0000;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+    transform: translateY(-5px);
+}
+
+.fanzine-body {
+    padding: 20px;
+}
+
+.fanzine-date {
+    color: #666;
+    font-size: 0.9rem;
+    font-family: 'Courier New', monospace;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.fanzine-body h3 {
+    color: #fff;
+    font-family: 'Metal Mania', cursive;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.fanzine-body p {
+    color: #aaa;
+    font-family: 'Courier New', monospace;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* EL BOTÓN DESENTERRAR (Que no sea azul) */
+.btn-leer {
+    color: #ff0000;
+    text-decoration: none;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    border: 1px solid #ff0000;
+    padding: 8px 15px;
+    transition: 0.3s;
+}
+
+.btn-leer:hover {
+    background: #ff0000;
+    color: #000;
+}
+
+/* LA IMAGEN Y SUS EFECTOS */
+.img-viscera {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) contrast(1.2);
+    transition: 0.5s;
+}
+
+/* EFECTO HOVER EN LA IMAGEN (Cuando pasas el mouse por la tarjeta) */
+.fanzine-item:hover .img-viscera {
+    filter: grayscale(0%);
+    transform: scale(1.1);
+}
+
+.fanzine-item {
+    background: #0a0a0a;
+    border: 1px solid #222;
+    box-shadow: 10px 10px 0px #000; /* Sombra sólida tipo fanzine */
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.fanzine-item:hover {
+    border-color: #ff0000;
+    box-shadow: 5px 5px 20px rgba(255, 0, 0, 0.4); /* Brillo rojo */
+}
+
+/* ============================================================
+   SECCIÓN TOUR: ESTILO TERROR / SANGRIENTO (SOLO PARA TOUR.HTML)
+   ============================================================ */
+
+/* CONTENEDOR PRINCIPAL */
+    #tour-ritual-page {
+        background-color: #000 !important;
+        min-height: 100vh !important;
+        padding-top: 180px !important; /* Espacio para que respire bajo el menú */
+        background-image: 
+            linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.95)),
+            url('/static/banda/img/fondo-textura.jpg') !important;
+        background-attachment: fixed !important;
+        background-size: cover !important;
+    }
+
+    .tour-title-horror {
+        font-family: 'Metal Mania', cursive !important;
+        color: #fff !important;
+        text-align: center !important;
+        font-size: clamp(3rem, 10vw, 6rem) !important;
+        text-shadow: 0 0 20px #ff0000, 5px 5px 0px #4d0000 !important;
+        letter-spacing: 5px !important;
+        margin-bottom: 50px !important;
+    }
+
+    .tour-list-container {
+        max-width: 1000px !important;
+        margin: 0 auto !important;
+        padding: 20px !important;
+    }
+
+    /* FILA BRUTAL */
+    .tour-card-brutal {
+        display: flex !important;
+        align-items: center !important;
+        background: rgba(10, 10, 10, 0.8) !important;
+        border: 1px solid #222 !important;
+        margin-bottom: 20px !important;
+        padding: 30px !important;
+        transition: 0.3s !important;
+        cursor: crosshair !important; /* Cursor de mira telescópica */
+        position: relative !important;
+        overflow: hidden !important;
+    }
+
+    /* EFECTO DE IMPACTO AL PASAR EL MOUSE */
+    .tour-card-brutal:hover {
+        border-color: #ff0000 !important;
+        background: rgba(40, 0, 0, 0.3) !important;
+        transform: scale(1.01) translateX(5px) !important;
+        box-shadow: -10px 0 30px rgba(255, 0, 0, 0.4) !important;
+    }
+
+    /* LA FECHA (LOOK DE SELLO FORENSE) */
+    .tour-date-glitch {
+        text-align: center !important;
+        border-right: 3px double #8b0000 !important;
+        padding-right: 30px !important;
+        min-width: 120px !important;
+    }
+
+    .tour-date-glitch .day {
+        display: block !important;
+        font-size: 3.5rem !important;
+        color: #ff0000 !important;
+        font-family: 'Metal Mania', cursive !important;
+        line-height: 1 !important;
+    }
+
+    .tour-date-glitch .month {
+        color: #fff !important;
+        letter-spacing: 3px !important;
+        font-size: 1rem !important;
+    }
+
+    .tour-details {
+        padding-left: 40px !important;
+        flex-grow: 1 !important;
+    }
+
+    .city-name {
+        font-family: 'Metal Mania', cursive !important;
+        font-size: 2.2rem !important;
+        color: #fff !important;
+        margin: 0 !important;
+    }
+
+    .venue-name {
+        color: #666 !important;
+        font-family: 'Courier New', Courier, monospace !important;
+        letter-spacing: 2px !important;
+        margin-top: 5px !important;
+    }
+
+
+    /*===============================================================
+
+    /* BOTÓN "SOBREVIVIR" CON ANIMACIÓN */
+    .btn-survive {
+        background: transparent !important;
+        border: 2px solid #8b0000 !important;
+        color: #fff !important;
+        padding: 12px 30px !important;
+        font-family: 'Metal Mania', cursive !important;
+        text-decoration: none !important;
+        font-size: 1.2rem !important;
+        transition: 0.3s !important;
+        display: inline-block !important;
+    }
+
+    .btn-survive:hover {
+        background: #ff0000 !important;
+        color: #000 !important;
+        box-shadow: 0 0 20px #ff0000 !important;
+        animation: shake-brutal 0.2s infinite !important;
+    }
+
+    /* ESTADO EXTERMINADO */
+    .status-exterminated {
+        color: #333 !important;
+        font-family: 'Metal Mania', cursive !important;
+        font-size: 1.5rem !important;
+        text-decoration: line-through !important;
+        opacity: 0.5 !important;
+        transform: rotate(-10deg) !important;
+        display: block !important;
+    }
+
+    /* ANIMACIÓN DE VIBRACIÓN VIOLENTA */
+    @keyframes shake-brutal {
+        0% { transform: translate(1px, 1px); }
+        50% { transform: translate(-2px, -1px); }
+        100% { transform: translate(1px, 1px); }
+    }
+
+
+/* Estilo específico para el item de la calavera */
+.nav-item-login {
+    margin-left: 15px !important;
+    display: flex;
+    align-items: center;
+}
+
+.skull-trigger {
+    color: #444 !important; /* Gris oscuro inicial */
+    font-size: 1.4rem !important;
+    transition: 0.4s ease-in-out !important;
+}
+
+.skull-trigger:hover {
+    color: #ff0000 !important;
+    text-shadow: 0 0 15px #ff0000 !important;
+    transform: scale(1.2) rotate(10deg) !important;
+}
+
+/* El panel que se despliega */
+.login-panel-horror {
+    display: none; 
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    top: 90px;
+    right: 50px;
+    background: rgba(0, 0, 0, 0.98);
+    border: 1px solid #8b0000;
+    padding: 25px;
+    width: 280px;
+    z-index: 10000;
+}
+
+/* Cuando el panel está activo (se lo daremos por JS) */
+.login-panel-horror.show {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: 0.3s ease-in-out;
+}
+
+.skull-trigger {
+    display: flex;
+    align-items: center;
+    transition: 0.4s ease-in-out !important;
+}
+
+.skull-img {
+    width: 35px; /* Ajusta el tamaño a tu gusto */
+    height: auto;
+    filter: grayscale(100%) brightness(0.6); /* Empieza oscuro y gris */
+    transition: all 0.4s ease-in-out;
+}
+
+.skull-trigger:hover .skull-img {
+    filter: grayscale(0%) brightness(1.2) drop-shadow(0 0 15px #ff0000);
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Ajuste para el panel de login si quieres que se vea más tétrico */
+.login-panel-horror {
+    /* ... lo que ya tenías ... */
+    border: 1px solid #8b0000;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 1), 
+                inset 0 0 20px rgba(139, 0, 0, 0.2); /* Brillo interno de sangre */
+}
+
+@keyframes fadeInHorror {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- ESTILO PÁGINA PERFIL PRIVADO --- */
+#perfil-restringido {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #000;
+    /* Fondo de calaveras que ya usas */
+    background-image: url('/static/banda/img/fondo_calaveras.jpg'); 
+    background-size: cover;
+    background-position: center;
+    font-family: 'Courier New', Courier, monospace;
+    overflow: hidden;
+}
+
+.perfil-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85); /* Oscurece el fondo para que resalte el centro */
+    z-index: 1;
+}
+
+.perfil-container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+}
+
+.skull-profile {
+    width: 80px;
+    filter: drop-shadow(0 0 15px #ff0000);
+    margin-bottom: 20px;
+    animation: pulseSkull 2s infinite ease-in-out;
+}
+
+.perfil-card {
+    background: rgba(15, 15, 15, 0.9);
+    border: 1px solid #8b0000;
+    padding: 40px;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 1);
+}
+
+.metal-title {
+    font-family: 'Metal Mania', cursive;
+    color: #fff;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px #ff0000;
+}
+
+.user-info {
+    color: #888;
+    font-size: 1.1rem;
+    margin: 10px 0;
+}
+
+.user-info span {
+    color: #fff;
+    font-weight: bold;
+}
+
+.perfil-divider {
+    border: 0;
+    border-top: 1px solid #444;
+    margin: 30px 0;
+}
+
+/* Botones de acción */
+.perfil-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn-volver, .btn-logout {
+    text-decoration: none;
+    font-family: 'Metal Mania', cursive;
+    font-size: 1.2rem;
+    padding: 12px;
+    transition: 0.3s;
+}
+
+.btn-volver {
+    color: #fff;
+    border: 1px solid #444;
+}
+
+.btn-volver:hover {
+    background: #fff;
+    color: #000;
+}
+
+.btn-logout {
+    color: #ff0000;
+    border: 1px solid #8b0000;
+}
+
+.btn-logout:hover {
+    background: #8b0000;
+    color: #fff;
+    box-shadow: 0 0 20px #ff0000;
+}
+
+@keyframes pulseSkull {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 15px #ff0000); }
+    50% { transform: scale(1.05); filter: drop-shadow(0 0 25px #ff0000); }
+}
+
+/* --- PÁGINA DE LOGIN INDEPENDIENTE --- */
+.login-page-body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    
+    /* CAPA 1: Degradado radial oscuro para dar profundidad */
+    /* CAPA 2: La imagen de las calaveras */
+    background: radial-gradient(circle, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.9) 100%), 
+                url('../img/fondo-textura.jpg');
+
+    /* CONFIGURACIÓN PARA QUE SE VEA ENTERA Y FIJA */
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover; /* Esto ajusta la imagen al tamaño de la pantalla sin deformarla */
+    background-attachment: fixed; /* Evita que el fondo se mueva al scrollear */
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+.login-full-overlay {
+    width: 100%;
+    min-height: 100vh;
+    background: rgba(0, 0, 0, 0.4); /* Solo un toque de sombra para que el fondo respire */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-time-bar-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px; /* Altura de la barra */
+    background: rgba(255, 0, 0, 0.2); /* Fondo de la barra */
+    z-index: 1000;
+}
+
+.login-time-bar-progress {
+    width: 0%; /* Empieza vacía */
+    height: 100%;
+    background: #ff0000; /* Color de la barra activa */
+    /* Brillo de la barra */
+    box-shadow: 0 0 15px #ff0000;
+    transition: width 0.1s linear; /* Animación suave */
+}
+
+.login-portal-container {
+    background: rgba(10, 10, 10, 0.95); /* Casi negro sólido para que resalte el texto */
+    border: 1px solid #ff0000; /* Borde rojo fino pero brillante */
+    padding: 40px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+
+    /* BRILLO MULTICAPA: Crea un aura roja alrededor del cuadro */
+    box-shadow: 
+        0 0 20px rgba(255, 0, 0, 0.4),  /* Brillo interno */
+        0 0 60px rgba(255, 0, 0, 0.2),  /* Aura media */
+        inset 0 0 15px rgba(255, 0, 0, 0.1); /* Brillo hacia adentro */
+
+    /* Transición rápida para el hover que pediste */
+    transition: all 0.1s ease-in-out;
+    animation: portalPulse 4s infinite ease-in-out;
+}
+
+/* Efecto al pasar el cursor: Explosión de luz roja */
+.login-portal-container:hover {
+    box-shadow: 
+        0 0 40px rgba(255, 0, 0, 0.8), 
+        0 0 100px rgba(255, 0, 0, 0.4);
+    transform: scale(1.01);
+    border-color: #ff3333;
+}
+
+.input-horror {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #333;
+    color: #fff;
+    padding: 12px;
+    margin-bottom: 15px;
+    font-family: 'Courier New', monospace;
+    transition: 0.3s;
+}
+
+.input-horror:focus {
+    border-color: #ff0000;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+    outline: none;
+}
+
+/* Animación de pulso para el brillo del portal */
+@keyframes portalPulse {
+    0%, 100% { box-shadow: 0 0 50px rgba(255, 0, 0, 0.5), 0 0 10px rgba(255, 255, 255, 0.2); }
+    50% { box-shadow: 0 0 70px rgba(255, 0, 0, 0.7), 0 0 15px rgba(255, 255, 255, 0.3); }
+}
+
+.skull-portal-img {
+    width: 120px;
+    filter: drop-shadow(0 0 15px #ff0000);
+    margin-bottom: 20px;
+}
+
+.login-title-metal {
+    font-family: 'Metal Mania', cursive;
+    color: #fff;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.login-form-horror input {
+    width: 100%;
+    background: #000;
+    border: 1px solid #333;
+    padding: 15px;
+    color: #fff;
+    margin-bottom: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    box-sizing: border-box;
+}
+
+.login-form-horror input:focus {
+    border-color: #ff0000;
+    outline: none;
+}
+
+.btn-portal-entrar {
+    width: 100%;
+    padding: 15px;
+    background: #8b0000;
+    color: #fff;
+    border: none;
+    font-family: 'Metal Mania', cursive;
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-portal-entrar:hover {
+    background: #ff0000;
+    box-shadow: 0 0 20px #ff0000;
+    transform: scale(1.02);
+}
+
+.link-volver-portal {
+    display: block;
+    margin-top: 25px;
+    color: #666;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.link-volver-portal:hover {
+    color: #fff;
+}
+
+/* --- TOOLTIP PARA LA CALAVERA --- */
+.skull-trigger {
+    position: relative; /* Necesario para posicionar el mensaje */
+}
+
+/* El cuadro del mensaje */
+.skull-trigger::after {
+    content: attr(data-tooltip); /* Toma el texto del HTML */
+    position: absolute;
+    bottom: -40px; /* Lo pone debajo de la calavera */
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(139, 0, 0, 0.9); /* Rojo oscuro tétrico */
+    color: #fff;
+    padding: 5px 12px;
+    font-size: 0.7rem;
+    font-family: 'Courier New', monospace;
+    white-space: nowrap;
+    border: 1px solid #ff0000;
+    border-radius: 3px;
+    opacity: 0; /* Escondido por defecto */
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    letter-spacing: 1px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+/* La flechita del globo (opcional) */
+.skull-trigger::before {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent transparent #8b0000 transparent;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+/* MOSTRAR AL PASAR EL CURSOR */
+.skull-trigger:hover::after,
+.skull-trigger:hover::before {
+    opacity: 1;
+    visibility: visible;
+    bottom: -35px; /* Un pequeño efecto de subida al aparecer */
+}
+
+/* --- ENLACES EXTRAS DEL LOGIN --- */
+.login-extra-links {
+    margin-top: 20px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.link-horror-subtle {
+    color: #888; /* Gris oscuro por defecto */
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.link-horror-subtle:hover {
+    color: #ff0000; /* Rojo brillante al pasar el cursor */
+    text-shadow: 0 0 8px #ff0000;
+}
+
+.separator {
+    color: #444;
+}
+
+/* Ajuste al link de volver para que no se pegue */
+.link-volver-portal {
+    margin-top: 35px !important;
+    border-top: 1px hide #333;
+    padding-top: 10px;
+}
+
+/* Ajuste para que el portal sea flexible si hay muchos inputs */
+.login-portal-container {
+    max-height: 90vh;
+    overflow-y: auto;
+    /* ... el resto sigue igual ... */
+}
+
+/* Estilo para los mensajes de éxito/error dentro del portal */
+.messages-horror {
+    color: #ff0000;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+/* --- ESTILO PARA LA SESIÓN ACTIVA (SALIR) --- */
+.active-session {
+    display: flex;
+    flex-direction: column; /* Icono arriba, texto abajo */
+    align-items: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* La palabra SALIR */
+.active-session .logout-text {
+    font-size: 0.65rem;
+    color: #ff0000; /* Rojo sangre por defecto */
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-top: -5px; /* Lo pega un poco más a la calavera */
+    text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+    transition: 0.3s;
+}
+
+/* La calavera cuando la sesión está iniciada */
+.active-session i {
+    color: #ff0000;
+    font-size: 1.2rem;
+    filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.8));
+}
+
+/* EFECTO AL PASAR EL CURSOR (HOVER) */
+.active-session:hover {
+    transform: scale(1.1);
+}
+
+.active-session:hover .logout-text {
+    color: #fff; /* El texto se vuelve blanco brillante */
+    text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+}
+
+.active-session:hover i {
+    color: #fff;
+    filter: drop-shadow(0 0 10px #ff0000);
+}
+
+/* Estilo para el mensaje del cráneo */
+.skull-trigger {
+    position: relative; /* Importante para que el mensaje flote cerca */
+}
+
+.skull-trigger:hover::after {
+    content: attr(data-tooltip); /* Agarra el texto del HTML */
+    position: absolute;
+    top: 110%; /* Lo pone abajo del cráneo */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #000;
+    color: #ff0000;
+    padding: 8px 15px;
+    border: 1px solid #8b0000;
+    font-family: 'Metal Mania', cursive;
+    font-size: 14px;
+    white-space: nowrap;
+    z-index: 1000;
+    box-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+    border-radius: 4px;
+}
+
+.seccion-culto {
+    background: #050505; /* Negro casi total */
+    padding: 60px 20px;
+    text-align: center;
+   
+}
+
+.titulo-horror {
+    color: #ff0000;
+    font-size: 3rem;
+    text-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+    margin-bottom: 10px;
+}
+
+.texto-ritual {
+    color: #ffffff;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+.input-group-culto {
+    display: flex;
+    align-items: stretch;
+    background: #000;
+    border: 2px solid #ff0000;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+    max-width: 600px;
+    margin: 0 auto;
+    overflow: hidden; /* Esto corta cualquier línea que intente salir por debajo */
+    height: 50px;     /* Forzamos una altura fija para evitar que se estire */
+}
+
+.input-group-culto input {
+    background: #111;
+    border: 1px solid #333;
+    padding: 15px 45px;
+    color: #fff;
+    width: 100%;
+    border-radius: 5px 0 0 5px;
+}
+
+.input-group-culto i {
+    position: absolute;
+    left: 15px;
+    color: #ff0000;
+}
+
+.btn-ritual {
+    background: #ff0000;
+    color: #000;
+    border: none;
+    padding: 15px 25px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 0 5px 5px 0;
+    transition: 0.3s;
+}
+
+.btn-ritual:hover {
+    background: #fff;
+    color: #ff0000;
+}
+
+/* Efecto al hacer clic en el botón (opcional pero recomendado) */
+.btn-ritual:active {
+    transform: translateY(1px); /* Efecto de presionado */
+    box-shadow: 0 0 10px 2px rgba(255, 0, 0, 0.6); /* Brillo reducido al presionar */
+}
+
+.stats-abismo {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-top: 40px;
+}
+
+.numero {
+    display: block;
+    font-size: 2.5rem;
+    color: #ff0000;
+    font-weight: 900;
+}
+
+.label {
+    color: #888;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+.input-ritual {
+    flex: 1;
+    background: transparent;
+    border: none !important;
+    box-shadow: none !important; /* A veces el navegador pone una sombra interna */
+    color: #fff;
+    padding: 0 15px;
+    height: 100%; /* Que ocupe todo el alto del contenedor */
+    outline: none;
+}
+
+.btn-ritual {
+    background: #ff3333; /* Un rojo un poco más vivo para que resalte */
+    color: #000;
+    border: none !important;
+    padding: 0 25px;
+    font-family: 'Metal Mania', cursive;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 0; /* ASEGURAMOS QUE NO TENGA MARGEN */
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.2); /* Sombra interna para dar profundidad */
+}
+
+@keyframes temblor {
+    0% { transform: translate(1px, 1px) rotate(0deg); text-shadow: 0 0 10px rgba(255, 0, 0, 0.7); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); text-shadow: 2px 2px 10px rgba(255, 0, 0, 0.9); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); text-shadow: -2px -2px 10px rgba(255, 0, 0, 0.9); }
+    30% { transform: translate(3px, 2px) rotate(0deg); text-shadow: 2px -2px 10px rgba(255, 0, 0, 0.9); }
+    40% { transform: translate(1px, -1px) rotate(1deg); text-shadow: -2px 2px 10px rgba(255, 0, 0, 0.9); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); text-shadow: 0 0 15px rgba(255, 0, 0, 1); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(3px, 1px) rotate(-1deg); }
+    80% { transform: translate(-1px, -1px) rotate(1deg); }
+    90% { transform: translate(1px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); text-shadow: 0 0 10px rgba(255, 0, 0, 0.7); }
+}
+
+.titulo-horror {
+    color: #ff0000;
+    font-size: 3.5rem; /* O la que prefieras */
+    font-family: 'Metal Mania', cursive; /* Asegúrate de que esta cargando */
+    text-transform: uppercase;
+    text-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+    margin-bottom: 10px;
+    animation: temblor 0.5s infinite; /* APLICA EL TEMBLOR */
+    animation-timing-function: linear; /* Que tiemble uniforme */
+    display: inline-block; /* NECESARIO para que la animación funcione en texto */
+}
+
+.titulo-horror:hover {
+    animation: temblor 0.5s infinite;
+}
+
+/* Usamos el ID para forzar el estilo por encima de .texto-ritual */
+#llamado-abismo {
+    font-family: 'Archivo Black', 'Arial Black', sans-serif !important;
+    color: #d11111 !important;
+    text-transform: uppercase !important;
+    font-size: 1.2rem !important;
+    letter-spacing: 2px !important;
+    text-align: center;
+    margin-bottom: 30px;
+    display: block; /* Para que ocupe su propia línea */
+    transition: all 0.1s ease-in-out;
+    cursor: crosshair;
+}
+
+/* El brillo rojo agresivo y la vibración */
+#llamado-abismo:hover {
+    color: #ff0000 !important;
+    text-shadow: 
+        0 0 10px #ff0000, 
+        0 0 20px #ff0000, 
+        0 0 40px #ff0000 !important;
+    animation: vibracion-noise 0.1s infinite !important;
+}
+
+/* Definimos la animación de vibración */
+@keyframes vibracion-noise {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(2px, -2px); }
+    50% { transform: translate(-2px, 2px); }
+    75% { transform: translate(2px, 2px); }
+    100% { transform: translate(0, 0); }
+}
+
+/* Brillo para el contenedor general del formulario */
+.form-culto {
+    max-width: 600px; /* Ajusta este número para que sea tan ancho como quieras */
+    margin: 20px auto; /* Centra el formulario y da espacio arriba/abajo */
+    padding: 2px; /* Espacio mínimo para que el brillo no se corte */
+    transition: all 0.4s ease-in-out;
+    border-radius: 8px; /* Si quieres bordes un poco redondeados como la imagen */
+}
+
+/* El brillo ahora solo rodeará el área del formulario, no toda la pantalla */
+.form-culto:hover {
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.7);
+    transform: scale(1.02); /* Un pequeño pulso al pasar el mouse */
+}
+
+.input-ritual:focus, /* Brillo al hacer clic dentro */
+.input-ritual:hover { /* Brillo al pasar el cursor */
+    border-color: #ff0000; /* Asegura el borde rojo */
+    box-shadow: 0 0 10px 1px rgba(255, 0, 0, 0.5); /* Brillo rojo interno/externo */
+}
+
+.seccion-archivos {
+    padding: 80px 0;
+    background-color: transparent; /* Para que se vean tus calaveras de fondo */
+}
+
+.subtitulo-archivo {
+    text-align: center;
+    color: #ff0000; /* Rojo base igual que el título */
+    font-family: 'Crimson Text', serif; /* Manteniendo la elegancia clásica */
+    font-size: 1.2rem;
+    font-style: italic;
+    letter-spacing: 2px; /* Espaciado inicial */
+    margin-bottom: 40px;
+    
+    /* La transición es clave para que la expansión sea fluida y no un salto brusco */
+    transition: all 0.5s ease-in-out;
+    
+    cursor: default;
+    text-shadow: 1px 1px 3px #000;
+}
+
+/* --- EFECTO DE EXPANSIÓN AL HOVER --- */
+.subtitulo-archivo:hover {
+    color: #ff3333; /* Brillo ligero al pasar el cursor */
+    letter-spacing: 8px; /* AQUÍ SE EXPANDE: aumenta el espacio entre letras */
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.8), 2px 2px 5px #000;
+    transform: scale(1.05); /* Un pequeño aumento de tamaño general */
+}
+
+/* Configuración del Carrusel */
+.swiper-archivos {
+    width: 100%;
+    padding: 80px 0 120px 0 !important; /* Más espacio arriba y abajo */
+}
+
+.card-archivo {
+    width: 350px !important;
+    height: auto !important;
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+}
+
+/* 3. Ajuste de la imagen para que no tape el texto */
+.img-contenedor {
+    width: 100%;
+    height: 450px;
+    border: 1px solid #333;
+    overflow: hidden;
+}
+
+.img-contenedor img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.4);
+}
+
+/* --- ELIMINAR EL CUADRO PEQUEÑO (FOOTER) --- */
+/* 2. Reset del footer de la imagen */
+.footer-archivo {
+    width: 100%;
+    background: transparent !important; /* Eliminamos el cuadro oscuro */
+    border: none !important;           /* Eliminamos cualquier borde */
+    padding: 20px 0 !important;
+    text-align: center;
+    display: block; /* Para que ocupe todo el ancho y no se encoga */
+}
+
+.cat-label {
+    display: block;
+    font-family: 'Eater', serif;
+    color: #ff0000; /* Rojo metalero */
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.nombre-foto {
+    font-family: 'Crimson Text', serif;
+    color: #ffffff;
+    font-size: 1.2rem;
+    margin: 0;
+    text-shadow: 2px 2px 4px #000; /* Sombra para que se lea sobre las calaveras */
+}   
+
+.swiper-slide-active .img-contenedor {
+    border: 1px solid #ff0000;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+}
+
+.swiper-slide-active img {
+    filter: brightness(1.1);
+}
+
+.img-box {
+    width: 100%;
+    height: 450px;
+    border: 1px solid #333;
+    transition: 0.4s;
+    overflow: hidden;
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.4); /* Oscuras por defecto */
+    transition: 0.4s;
+}
+
+/* Cuando la tarjeta está al centro */
+.swiper-slide-active .img-box {
+    border: 1px solid #ff0000;
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.3);
+    transform: scale(1.05);
+}
+
+/* El texto ahora está amarrado debajo de la foto */
+.info-archivo {
+    width: 100%;
+    text-align: center;
+    padding-top: 15px;
+}
+
+.categoria-tag {
+    font-family: 'Eater', serif;
+    color: #ff0000;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    display: block;
+    letter-spacing: 2px;
+}
+
+.nombre-item {
+    color: #fff;
+    font-family: 'Crimson Text', serif;
+    font-size: 1.1rem;
+    margin-top: 5px;
+}
+
+/* 3. La imagen dentro de la tarjeta */
+.card-archivo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 1px solid #333;
+    filter: brightness(0.7); /* Para ese look oscuro de Slayer */
+    transition: 0.3s;
+}
+
+/* 4. Cuando la foto está al centro, que brille */
+.swiper-slide-active img {
+    filter: brightness(1.2);
+    border: 1px solid #ff0000;
+}
+
+/* La tarjeta que está al frente (Activa) */
+.swiper-slide-active {
+    filter: brightness(1) grayscale(0%);
+    transform: scale(1.1); /* Sobresale */
+    border: 1px solid #800000; /* Borde rojo sangre */
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.2);
+}
+
+/* Texto de la categoría debajo de la foto */
+.overlay-texto {
+    font-family: 'Eater', serif;
+    font-size: 0.9rem;
+    color: #ff0000;
+    margin-top: 15px;
+    text-align: center;
+    text-shadow: 2px 2px 2px #000;
+}
+/* Flechas personalizadas */
+.custom-arrow {
+    color: white !important;
+    background: rgba(255,255,255,0.1);
+    width: 50px !important;
+    height: 50px !important;
+    border-radius: 50%;
+}
+
+/* CADA SLIDE: Aquí le damos el espacio */
+.swiper-slide.card-archivo {
+    width: 380px !important;  /* Un poco más anchas */
+    height: 550px !important; /* Un poco más altas */
+    transition: 0.5s ease;
+}
+
+.swiper-button-next, .swiper-button-prev {
+    color: #ff0000 !important; /* Rojas como la sangre */
+    z-index: 100;
+}
+
+.contenedor-titulos {
+    padding: 60px 0 20px 0;
+    text-align: center;
+}
+
+.custom-arrow {
+    color: #ff0000 !important;
+    background: rgba(0, 0, 0, 0.5);
+    width: 60px !important;
+    height: 60px !important;
+    border: 1px solid #444;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.custom-arrow:hover {
+    background: #ff0000;
+    color: #000 !important;
+    box-shadow: 0 0 20px #ff0000;
+}
+
+/* Ajuste de posición para que no tapen las fotos */
+.swiper-button-next { right: 5% !important; }
+.swiper-button-prev { left: 5% !important; }
+
+/* --- TÍTULO DE LA SECCIÓN (BASE) --- */
+.titulo-archivo {
+    font-family: 'Eater', serif; /* La fuente de terror que ya usas */
+    text-align: center;
+    color: #ff0000; /* Color rojo sangre base */
+    font-size: 3.5rem; /* Ajusta el tamaño según tu diseño */
+    text-transform: uppercase;
+    letter-spacing: 8px; /* Espaciado agresivo */
+    margin-bottom: 10px;
+    
+    /* Sombra roja base para dar profundidad inicial */
+    text-shadow: 3px 3px 6px #000, 0 0 10px rgba(255, 0, 0, 0.5);
+    
+    /* Transición suave para el brillo al quitar el cursor */
+    transition: text-shadow 0.3s ease-in-out, color 0.3s ease-in-out;
+    
+    /* Asegura que la animación de temblor no rompa el diseño */
+    display: inline-block; 
+    width: 100%;
+}
+
+/* --- EFECTO AL PASAR EL CURSOR (HOVER) --- */
+.titulo-archivo:hover {
+    color: #ff3333; /* Un rojo un poco más brillante al hover */
+    
+    /* Brillo intenso (Glow) */
+    text-shadow: 
+        0 0 10px #ff0000, 
+        0 0 20px #ff0000, 
+        0 0 30px #ff0000, 
+        0 0 40px #ff3333;
+        
+    /* Activamos la animación de temblor */
+    animation: temblorMetalero 0.3s infinite;
+}
+
+/* --- DEFINICIÓN DE LA ANIMACIÓN DE TEMBLOR (keyframes) --- */
+@keyframes temblorMetalero {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    10% { transform: translate(-2px, -2px) rotate(-0.5deg); }
+    20% { transform: translate(2px, 0px) rotate(0.5deg); }
+    30% { transform: translate(0px, 2px) rotate(0deg); }
+    40% { transform: translate(2px, -2px) rotate(0.5deg); }
+    50% { transform: translate(-2px, 2px) rotate(-0.5deg); }
+    60% { transform: translate(-2px, -2px) rotate(0deg); }
+    70% { transform: translate(2px, 2px) rotate(0.5deg); }
+    80% { transform: translate(-2px, 0px) rotate(-0.5deg); }
+    90% { transform: translate(2px, -2px) rotate(0deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.btn-bunker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: transparent;
+    color: #ff0000;
+    border: 1px solid #ff0000;
+    font-family: 'Eater', serif;
+    font-size: 0.8rem;
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+.btn-bunker i {
+    font-size: 1rem;
+}
+
+.btn-bunker:hover {
+    background: #ff0000;
+    color: #000;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+    transform: translateY(-3px); /* Pequeño salto hacia arriba */
+}
+
+/* Para que el botón solo brille fuerte cuando la foto está al centro */
+.swiper-slide-active .btn-bunker {
+    animation: pulsoBunker 2s infinite;
+}
+
+@keyframes pulsoBunker {
+    0% { box-shadow: 0 0 5px rgba(255, 0, 0, 0.2); }
+    50% { box-shadow: 0 0 15px rgba(255, 0, 0, 0.5); }
+    100% { box-shadow: 0 0 5px rgba(255, 0, 0, 0.2); }
+}
+
+/* Botón de Música */
+.btn-musica {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+    padding: 10px 18px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #ff0000;
+    border: 1px solid #444;
+    font-family: 'Eater', serif;
+    font-size: 0.75rem;
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: all 0.4s ease;
+}
+
+.btn-musica:hover {
+    color: #fff;
+    background: #8b0000; /* Un rojo más oscuro, como sangre seca */
+    border-color: #ff0000;
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.7);
+}
+
+/* Animación para que el disco gire en el hover */
+.btn-musica:hover i {
+    animation: girarDisco 2s linear infinite;
+}
+
+@keyframes girarDisco {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* --- CONFIGURACIÓN BASE DE LAS FLECHAS (CRUCES INVERTIDAS) --- */
+/* --- CONFIGURACIÓN BASE DE LA CRUZ (Rojo Sangre) --- */
+.swiper-button-next.custom-arrow::before,
+.swiper-button-next.custom-arrow::after,
+.swiper-button-prev.custom-arrow::before,
+.swiper-button-prev.custom-arrow::after {
+    content: '';
+    position: absolute;
+    background-color: #ff0000; /* Rojo base agresivo */
+    transition: all 0.3s ease-in-out; /* Transición suave */
+    
+    /* Pequeña sombra inicial para darle profundidad sobre las calaveras */
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+/* Brazo Vertical */
+.swiper-button-next.custom-arrow::before,
+.swiper-button-prev.custom-arrow::before {
+    width: 10px;  /* Grosor */
+    height: 80px; /* Largo */
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+}
+
+/* Brazo Horizontal (Posición BAJA para efecto Invertido) */
+.swiper-button-next.custom-arrow::after,
+.swiper-button-prev.custom-arrow::after {
+    display: block !important;
+    width: 50px;  /* Largo Horizontal */
+    height: 10px; /* Grosor */
+    left: 50%;
+    top: 70%;      /* AQUÍ ESTÁ EL TRUCO INVERTIDO */
+    transform: translate(-50%, -50%);
+}
+
+/* ========================================================= */
+/* --- ESTILO HOVER SLAYTANIC: BRILLO Y TEMBLOR --- */
+/* ========================================================= */
+
+.swiper-button-next.custom-arrow:hover::before,
+.swiper-button-next.custom-arrow:hover::after,
+.swiper-button-prev.custom-arrow:hover::before,
+.swiper-button-prev.custom-arrow:hover::after {
+    background-color: #ff3333; /* Rojo un poco más brillante */
+    
+    /* MÚLTIPLES CAPAS DE BRILLO (GLOW) */
+    text-shadow: 
+        0 0 10px #ff0000, 
+        0 0 20px #ff0000, 
+        0 0 30px #ff0000, 
+        0 0 40px #ff3333;
+    
+    /* El Glow aplicado como sombra de caja (box-shadow) */
+    box-shadow: 
+        0 0 10px rgba(255, 0, 0, 0.9),
+        0 0 20px rgba(255, 0, 0, 0.7),
+        0 0 30px rgba(255, 0, 0, 0.5);
+}
+
+/* Activamos la animación de temblor en todo el botón al hover */
+.swiper-button-next.custom-arrow:hover,
+.swiper-button-prev.custom-arrow:hover {
+    /* Reutilizamos la animación temblorMetalero definida antes para el título */
+    animation: temblorMetalero 0.3s infinite;
+}
+
+/* --- ESTILO QUE SOLO FUNCIONA EN EL INDEX --- */
+
+/* Título Rojo */
+#archivos-index .titulo-archivo {
+    color: #ff0000 !important;
+    font-family: 'Eater', serif;
+    text-align: center;
+    font-size: 3.5rem;
+    letter-spacing: 8px;
+    transition: all 0.3s;
+}
+
+/* Temblor solo en el Index */
+#archivos-index .titulo-archivo:hover {
+    animation: temblorMetalero 0.3s infinite !important;
+    text-shadow: 0 0 20px #ff0000;
+}
+
+/* Subtítulo Rojo */
+#archivos-index .subtitulo-archivo {
+    color: #ff0000 !important;
+    font-family: 'Crimson Text', serif;
+    text-align: center;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    transition: letter-spacing 0.5s ease-in-out !important;
+}
+
+/* Expansión solo en el Index */
+#archivos-index .subtitulo-archivo:hover {
+    letter-spacing: 8px !important;
+}
+
+/* --- ANIMACIÓN --- */
+@keyframes temblorMetalero {
+    0% { transform: translate(0,0); }
+    25% { transform: translate(-2px, 2px); }
+    50% { transform: translate(2px, -2px); }
+    75% { transform: translate(-2px, -2px); }
+    100% { transform: translate(0,0); }
+}
+
+/* --- SECCIÓN MÚSICA ESTILO SLAYER --- */
+
+.archivo-slayer-musica {
+        background-color: transparent !important; 
+        padding: 40px 0;
+        width: 100%;
+    }
+
+/* 2. Título principal que brilla y tiembla al pasar el mouse */
+    .header-ritual {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+.grid-slayer-musica {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px 10px;
+        max-width: 1400px;
+        margin: 0 auto;
+        /* Alinea los cuadros por la parte superior */
+        align-items: start; 
+    }
+
+/* Textos Arriba y Abajo */
+.txt-slayer-arriba, .txt-slayer-abajo {
+    font-family: 'Oswald', sans-serif; /* Tipografía limpia y agresiva */
+    color: #999;
+    font-size: 0.85rem;
+    letter-spacing: 2.5px;
+    text-align: center;
+    margin: 12px 0;
+    transition: color 0.3s;
+}
+
+/* Estilo de los textos */
+.txt-slayer-arriba {
+    font-family: 'Oswald', sans-serif;
+    color: #666; /* Gris oscuro arriba */
+    font-size: 1rem;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.txt-slayer-abajo {
+        display: inline-block !important;
+        font-family: 'Oswald', sans-serif;
+        color: #555;
+        font-size: 1.3rem;
+        margin-top: 15px;
+        text-transform: uppercase;
+        /* Asegura que el texto no mueva el cuadro */
+        line-height: 1.2; 
+    }
+
+.marco-foto {
+    position: relative; /* Clave para centrar el botón */
+    overflow: hidden;
+}   
+
+/* MARCO DE FOTO GRANDE */
+.marco-foto img {
+        width: 100%;
+        height: 100%;
+        /* Recorta la imagen para que llene el cuadro sin deformarse */
+        object-fit: cover !important; 
+    }
+
+/* ESTO NIVELA LOS CUADROS */
+    .marco-foto {
+        width: 100%;
+        /* Fuerza un cuadrado perfecto (Relación 1 a 1) */
+        aspect-ratio: 1 / 1 !important; 
+        overflow: hidden;
+        background-color: #000; /* Fondo negro por si la foto no llena el cuadro */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+/* Efecto Hover Brutal */
+.card-album-slayer:hover .marco-foto {
+    border-color: #ff0000;
+    box-shadow: 0 0 40px rgba(255, 0, 0, 0.3);
+    transform: scale(1.02);
+}
+
+.card-album-slayer:hover .marco-foto img {
+    filter: grayscale(0%) brightness(1.1);
+}
+
+.card-album-slayer:hover .txt-slayer-abajo {
+        color: #ff0000 !important;
+        text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000 !important;
+        animation: shake-metal 0.1s infinite !important;
+    }
+
+/* Animación de Vibración */
+    @keyframes shake-metal {
+        0% { transform: translate(1px, 1px) rotate(0deg); }
+        25% { transform: translate(-1px, -1px) rotate(-1deg); }
+        50% { transform: translate(-1px, 1px) rotate(1deg); }
+        75% { transform: translate(1px, -1px) rotate(0deg); }
+        100% { transform: translate(1px, 1px) rotate(-1deg); }
+    }
+
+/* LA MAGIA DEL TEMBLOR (SHAKE) */
+@keyframes vibracion-metal {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(1.5px, -1.5px); }
+    50% { transform: translate(-1.5px, 1.5px); }
+    75% { transform: translate(1.5px, 1.5px); }
+    100% { transform: translate(-1.5px, -1.5px); }
+}
+
+.card-album-slayer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }  
+
+/* Responsive para celulares */
+@media (max-width: 768px) {
+    .grid-slayer-musica {
+        grid-template-columns: 1fr; /* Una columna en móvil */
+    }
+}
+
+.titulo-ritual {
+        font-family: 'Eater', cursive;
+        color: #ff0000;
+        font-size: 4rem;
+        text-transform: uppercase;
+        display: inline-block !important;
+        cursor: default;
+        transition: 0.2s;
+    }
+
+.titulo-ritual:hover {
+        text-shadow: 0 0 15px #ff0000, 0 0 30px #ff0000 !important;
+        animation: shake-metal 0.1s infinite !important;
+    }
+
+/* El Grid de 3 columnas como la foto */
+.contenedor-discos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 60px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.disco-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Textos arriba y abajo (Estilo Slayer) */
+.texto-inferno-arriba, .texto-original-abajo {
+    font-family: 'Oswald', sans-serif;
+    color: #999;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    transition: color 0.3s;
+}
+
+.texto-inferno-arriba { margin-bottom: 15px; }
+.texto-original-abajo { margin-top: 15px; color: #ccc; font-weight: bold; }
+
+/* El Marco de la Portada */
+.marco-portada {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    aspect-ratio: 1 / 1;
+    border: 1px solid #222;
+    overflow: hidden;
+    transition: all 0.4s ease-in-out;
+}
+
+.imagen-album {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(30%) contrast(1.1) brightness(0.8);
+    transition: all 0.4s ease;
+}
+
+/* Efecto al pasar el mouse (Hover) */
+.disco-item:hover .marco-portada {
+    border: 1px solid #ff0000;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+    transform: translateY(-5px);
+}
+
+.disco-item:hover .imagen-album {
+    filter: sepia(0%) contrast(1.2) brightness(1.1);
+}
+
+.disco-item:hover .texto-original-abajo {
+    color: #ff0000;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+/* La cruz invertida pequeña abajo */
+.cruz-separadora {
+    color: #1a1a1a;
+    font-size: 1.5rem;
+    margin-top: 10px;
+    transform: rotate(180deg);
+}
+
+.boton-bunker {
+    padding: 10px 20px;
+    border: 2px solid #ff0000;
+    color: #ff0000;
+    text-decoration: none;
+    font-weight: bold;
+    background: transparent;
+}
+
+.boton-bunker:hover {
+        background: #ff0000;
+        color: #000;
+        box-shadow: 0 0 25px #ff0000;
+    }
+
+/* MOSTRAR BOTÓN AL HACER HOVER EN LA TARJETA */
+    .card-album-slayer:hover .capa-bunker {
+        opacity: 1;
+    }
+
+.capa-bunker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;    /* Centra vertical */
+    justify-content: center; /* Centra horizontal */
+    background: rgba(0, 0, 0, 0.7); /* Oscurece la foto un poco */
+    opacity: 0;             /* Lo hace invisible */
+    transition: opacity 0.3s ease;
+}
+
+.card-album-slayer:hover .capa-bunker {
+    opacity: 1; /* Aparece al pasar el cursor */
+}
+
+/* Igualamos todos los inputs al estilo del selector rojo */
+.form-control, 
+input[type="text"], 
+input[type="email"], 
+input[type="tel"],
+input[type="number"],
+select {
+    background-color: #000 !important; /* Fondo negro total */
+    color: #fff !important;           /* Texto blanco puro */
+    border: 2px solid #ff0000 !important; /* BORDE ROJO SÓLIDO (Igual al selector) */
+    border-radius: 0 !important;      /* Sin bordes redondeados */
+    height: 45px !important;          /* Altura uniforme */
+    font-family: 'Courier New', monospace;
+    padding: 10px !important;
+    outline: none !important;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+/* Efecto cuando el cliente hace clic: que brille un poco más */
+.form-control:focus, select:focus {
+    border-color: #ff3333 !important;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5) !important;
+    background-color: #0a0a0a !important;
+}
+
+/* Estilo para los placeholders (el texto de fondo) */
+::placeholder {
+    color: #555 !important;
+    opacity: 1;
+}

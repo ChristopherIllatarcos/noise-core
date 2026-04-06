@@ -1,0 +1,276 @@
+{% load static %}
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NOISE CORE | DEATH METAL{% endblock %}</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'banda/img/logo_portada.ico' %}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Eater&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <link rel="stylesheet" href="{% static 'banda/css/style.css' %}">  
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+
+<body>
+    <div id="preloader-ritual">
+        <div id="barra-progreso"></div>
+    </div>
+
+<nav class="deicide-nav">
+    <ul class="nav-list">
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'novedades' %}">NOVEDADES</a>
+        </li>
+        <li><a href="{% url 'musica' %}">MÚSICA</a></li>
+        <li><a href="{% url 'tour' %}">TOUR</a></li>
+        
+        <li class="nav-logo-center">
+            <a href="{% url 'index' %}">
+                <img src="{% static 'banda/img/logo_portada.png' %}" alt="Noise Core">
+            </a>
+        </li>
+        
+        <li><a href="{% url 'abismo' %}" class="nav-link-abismo">EL ABISMO</a></li>
+        <li><a href="{% url 'bunker' %}">EL BÚNKER</a></li>
+        <li><a href="{% url 'contacto' %}">CONTACTO</a></li>
+
+<li class="nav-item-login">
+    {% if not user.is_authenticated %}
+        <a href="{% url 'login_exclusivo' %}" 
+           class="skull-trigger" 
+           data-tooltip="ENTRAR AL ABISMO">
+            <img src="{% static 'banda/img/craneo.png' %}" alt="Acceso" class="skull-img">
+        </a>
+    {% else %}
+       <a href="#" 
+   class="skull-trigger active-session" 
+   data-tooltip="ABANDONAR EL CULTO"
+   onclick="confirmarCierreSesion(event)">
+    <img src="{% static 'banda/img/craneo.png' %}" alt="Salir" class="skull-img">
+</a>
+
+<form id="logout-form" action="{% url 'logout' %}" method="POST" style="display: none;">
+    {% csrf_token %}
+</form>
+    {% endif %}
+</li>
+    </ul>
+</nav>
+
+<div class="login-panel-horror" id="loginPanel">
+    <h3 class="panel-title">ACCESO RESTRINGIDO</h3>
+    
+    <form method="post" action="{% url 'login_exclusivo' %}" autocomplete="off">
+        {% csrf_token %}
+        
+        <input type="text" name="username" placeholder="IDENTIDAD" class="input-horror" autocomplete="username" required>
+        <input type="password" name="password" placeholder="CLAVE" class="input-horror" autocomplete="current-password" required>
+        
+        <button type="submit" class="btn-horror-login">ENTRAR AL ABISMO</button>
+        
+        <div style="margin-top: 10px; text-align: center;">
+            <a href="{% url 'registro' %}" style="color: #666; font-size: 0.8em; text-decoration: none;">¿NUEVO INICIADO? REGÍSTRATE</a>
+        </div>
+    </form>
+</div>
+
+
+    <div id="main-content">
+        {% block content %}
+        
+       <section class="hero-deicide">
+    <video autoplay muted loop playsinline class="video-bg-noisecore">
+        <source src="{% static 'banda/video/noisecore.mp4' %}" type="video/mp4">
+        Tu navegador no soporta video.
+    </video>
+
+    <div class="video-overlay"></div>
+
+    <div class="logo-wrapper">
+        <img src="{% static 'banda/img/logo_portada.png' %}" alt="Noise Core Logo" class="hero-logo">
+    </div>
+</section>
+
+        <div class="blood-line-separator"></div>
+
+        <section id="news" class="seccion-banda-full">
+            <div class="slider-container">
+                {% for foto in fotos_slider %}
+                    <div class="slide-item {% if forloop.first %}active{% endif %}">
+                        <img src="{{ foto.imagen.url }}" alt="Noise Core Live">
+                    </div>
+                {% empty %}
+                    <p style="color: white; text-align: center;">Subiendo rituales al admin...</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <div class="blood-line-separator"></div>
+
+        <section id="video-ritual" class="video-section">
+            <h2 class="title-metal">{% if ritual_vivo %}{{ ritual_vivo.titulo|upper }}{% else %}EL RITUAL EN VIVO{% endif %}</h2>
+            {% if ritual_vivo %}
+            <div class="video-container video-featured-hover">
+                <iframe 
+                    src="https://www.youtube-nocookie.com/embed/{{ ritual_vivo.youtube_id }}?rel=0&modestbranding=1" 
+                    title="Noise Core Live" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+            {% else %}
+            <p style="color: #666; text-align: center;">Próximamente un nuevo ritual...</p>
+            {% endif %}
+        </section>
+
+        <div class="blood-line-separator"></div>
+
+        <main class="content-wrapper">
+            <section class="cartelera-section">
+                <h2 class="title-metal">EVIDENCIA DEL CAOS</h2>
+                <div class="cartelera-grid">
+                    {% for foto in fotos_cartelera %}
+                    <div class="cartelera-item">
+                        <img src="{{ foto.imagen.url }}" alt="{{ foto.titulo }}" class="img-infernal">
+                    </div>
+                    {% empty %}
+                    <p style="color: #666; text-align: center;">No hay fotos nuevas en el radar...</p>
+                    {% endfor %}
+                </div>
+            </section>
+        </main>
+        
+        {% endblock %}
+    </div>
+
+    <div class="blood-line-separator"></div>
+
+ 
+
+
+{% block seccion_archivos_index %}
+    <section id="archivos-index" class="seccion-archivos">
+        <div class="contenedor-titulos">
+            <h2 class="titulo-archivo">ARCHIVOS NOISECORE</h2>
+            <p class="subtitulo-archivo">Fotografías inéditas, arte y objetos de colección.</p>
+        </div>
+
+        <div class="swiper swiper-archivos">
+            <div class="swiper-wrapper">
+                {% for archivo in archivos %}
+                <div class="swiper-slide card-archivo">
+                    <div class="img-contenedor">
+                        <img src="{{ archivo.imagen.url }}" alt="{{ archivo.titulo }}">
+                    </div>
+                    <div class="footer-archivo">
+                        <span class="cat-label">{{ archivo.get_categoria_display }}</span>
+                        <p class="nombre-foto">{{ archivo.titulo }}</p>
+
+                        {% if archivo.categoria == 'MERCH' %}
+                        <a href="{% url 'bunker' %}" class="btn-bunker">
+                            <i class="fas fa-skull"></i> IR AL BÚNKER
+                        </a>
+                        {% elif archivo.categoria == 'DISCOGRAFIA' %}
+                        <a href="{% url 'musica' %}" class="btn-musica">
+                            <i class="fas fa-compact-disc"></i> IR A MÚSICA
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>      
+            <div class="swiper-button-next custom-arrow"></div>
+            <div class="swiper-button-prev custom-arrow"></div>
+        </div>
+    </section>
+{% endblock %}
+
+   <section class="seccion-culto">
+    {% block seccion_culto %}
+    <div class="culto-container">
+        <h2 class="titulo-horror">ÚNETE AL CULTO</h2>
+        <p id="llamado-abismo" class="texto-ritual efecto-noise">
+           DEJA TU CORREO PARA RECIBIR NOTICIAS DE PRÓXIMOS EVENTOS.
+        </p>
+        
+        <form action="{% url 'suscribir' %}" method="POST" class="form-culto">
+            {% csrf_token %}
+            <div class="input-group-culto">
+                <input type="email" name="email_culto" class="input-ritual" placeholder="TU CORREO MORTAL" required>
+                <button type="submit" class="btn-ritual">ENVIAR ALMA</button>
+            </div>
+        </form>
+        
+        <div class="stats-abismo">
+             <div class="stat-item">
+                <span class="numero">{{ total_culto }}</span>
+                <span class="label">Cráneos Rotos</span>
+             </div>
+           <div class="stat-item">
+              <span class="numero">{{ total_rituales }}</span>
+              <span class="label">Rituales</span>
+          </div>
+        </div>
+    </div>
+    {% endblock seccion_culto %}
+</section>
+
+    <footer class="footer-deicide">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <a href="{% url 'index' %}">
+                    <img src="{% static 'banda/img/logo_portada.png' %}" alt="Noise Core Logo">
+                </a>
+            </div>
+            <p class="footer-motto">VILLA ALEMANA - REGION DE VALPARAÍSO | MMXXVI</p>
+            <div class="social-links">
+                <a href="#" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" target="_blank" title="Spotify"><i class="fab fa-spotify"></i></a>
+                <a href="#" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 NOISE CORE - TODOS LOS DERECHOS RESERVADOS AL ABISMO</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="{% static 'banda/js/main.js' %}?v=1.1"></script>
+
+    {% if messages %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            {% for message in messages %}
+                Swal.fire({
+                    title: 'NOISE CORE',
+                    text: "{{ message|escapejs }}",
+                    icon: "{% if 'error' in message.tags %}error{% elif 'warning' in message.tags %}warning{% else %}success{% endif %}",
+                    background: '#000',
+                    color: '#ff0000',
+                    confirmButtonColor: '#8b0000',
+                    confirmButtonText: 'ACEPTAR RITUAL'
+                });
+            {% endfor %}
+        });
+    </script>
+    {% endif %}
+
+    <button id="btn-subir-abismo" class="oculto">
+        <i class="fas fa-chevron-up"></i>
+        <span>SUBIR</span>
+    </button>
+
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PERFIL DEL CULTO | NOISE CORE</title>
+    <link rel="stylesheet" href="{% static 'banda/css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/dist/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body id="perfil-restringido">
+
+    <div class="perfil-overlay"></div>
+
+    <div class="perfil-container">
+        <div class="perfil-header">
+            <img src="{% static 'banda/img/craneo.png' %}" alt="Acceso" class="skull-profile">
+            <h1 class="metal-title">IDENTIDAD CONFIRMADA</h1>
+        </div>
+
+        <div class="perfil-card">
+            <p class="user-info">USUARIO: <span>{{ user.username|upper }}</span></p>
+            <p class="user-info">ESTADO: <span>{% if user.is_staff %}ADMINISTRADOR{% else %}MIEMBRO DEL CULTO{% endif %}</span></p>
+            <p class="user-info">DESDE: <span>{{ user.date_joined|date:"d M Y"|upper }}</span></p>
+            
+            <hr class="perfil-divider">
+
+            <div class="perfil-actions">
+                <a href="{% url 'index' %}" class="btn-volver">
+                    <i class="fas fa-arrow-left"></i> VOLVER AL CAOS
+                </a>
+                <a href="{% url 'logout' %}" class="btn-logout">
+                    CERRAR SESIÓN
+                </a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

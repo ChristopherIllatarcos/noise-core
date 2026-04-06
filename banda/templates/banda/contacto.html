@@ -1,0 +1,62 @@
+{% extends 'banda/index.html' %}
+{% load static %}
+
+{% block title %}CONTACTO | NOISE CORE{% endblock %}
+
+{% block seccion_culto %}
+{% endblock %}
+{% block seccion_archivos_index %}
+{% endblock %}
+
+{% block content %}
+<section class="contact-page-wrapper">
+    <h1 class="title-metal">EL PACTO DE SANGRE</h1>
+    <div class="contact-container">
+      <form action="" method="POST" class="dark-form">
+    {% csrf_token %}
+    <div class="form-group">
+        <input type="text" name="nombre" placeholder="TU NOMBRE O TU ALMA" required>
+    </div>
+    <div class="form-group">
+        <input type="email" name="email" placeholder="CORREO INFERNAL" required>
+    </div>
+    
+    <div class="form-group">
+        <input type="tel" name="telefono" placeholder="WHATSAPP DEL ABISMO (+56...)" required>
+    </div>
+
+    <div class="form-group">
+        <textarea name="mensaje" rows="6" placeholder="TU MENSAJE DE SACRIFICIO..." required></textarea>
+    </div>
+    <button type="submit" class="btn-sacrifice">ENVIAR SACRIFICIO</button>
+</form>
+    </div>
+</section>
+<script>
+    {% if messages %}
+        {% for message in messages %}
+            Swal.fire({
+                title: "¡BÚNKER ACTUALIZADO!",
+                text: "{{ message }}",
+                icon: "success",
+                background: "#000000",
+                color: "#ffffff",
+                confirmButtonColor: "#ff0000",
+                iconColor: "#ff0000",
+                confirmButtonText: "ACEPTAR",
+                customClass: {
+                    popup: 'border-noise'
+                }
+            });
+        {% endfor %}
+    {% endif %}
+</script>
+
+<style>
+    /* Estilo extra para que combine con Noise Core */
+    .border-noise {
+        border: 2px solid #ff0000 !important;
+        border-radius: 0 !important; /* Estilo industrial cuadrado */
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIRSE AL CULTO | NOISE CORE</title>
+    <link rel="stylesheet" href="{% static 'banda/css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body class="login-page-body"> <div class="login-full-overlay">
+        <div class="login-portal-container">
+            <div class="login-header">
+                <h1 class="login-title-metal">NUEVO INICIADO</h1>
+                <p style="color: #666; font-family: 'Courier New'; font-size: 0.8rem; margin-bottom: 20px;">ENTREGA TUS DATOS AL ABISMO</p>
+            </div>
+
+            <form method="post" class="login-form-horror">
+                {% csrf_token %}
+                
+                <div class="input-container">
+                    <input type="text" name="username" placeholder="IDENTIDAD (Usuario)" required autofocus>
+                </div>
+                
+                <div class="input-container">
+                    <input type="email" name="email" placeholder="CORREO ELECTRÓNICO" required>
+                </div>
+
+                <div class="input-container">
+                    <input type="password" name="password" placeholder="CLAVE DE ACCESO" required>
+                </div>
+
+                <div class="input-container">
+                    <input type="password" name="password_confirm" placeholder="CONFIRMAR CLAVE" required>
+                </div>
+                
+                <button type="submit" class="btn-portal-entrar">FORJAR PACTO</button>
+            </form>
+
+            <div class="login-extra-links">
+                <a href="{% url 'login_exclusivo' %}" class="link-horror-subtle">YA SOY PARTE DEL CULTO</a>
+            </div>
+
+            <a href="{% url 'index' %}" class="link-volver-portal">← ESCAPAR AL MUNDO REAL</a>
+        </div>
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="{% static 'banda/js/main_login.js' %}"></script>
+
+<script>
+    {% if messages %}
+        {% for message in messages %}
+            mostrarErrorRitual('ERROR EN EL RITUAL', '{{ message }}');
+        {% endfor %}
+    {% endif %}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% if messages %}
+<script>
+    {% for message in messages %}
+    Swal.fire({
+        title: 'NOISE CORE',
+        text: "{{ message }}",
+        icon: "{{ message.tags }}", // Esto tomará 'success' o 'error' automáticamente
+        background: '#000',
+        color: '#ff0000',
+        confirmButtonColor: '#8b0000',
+        confirmButtonText: 'ENTRAR AL ABISMO'
+    });
+    {% endfor %}
+</script>
+{% endif %}
+</body>
+</html>

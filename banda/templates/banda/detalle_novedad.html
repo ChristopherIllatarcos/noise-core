@@ -1,0 +1,150 @@
+{% extends 'banda/index.html' %}
+{% load static %}
+
+{% block seccion_culto %}
+{% endblock %}
+
+{% block seccion_archivos_index %}
+{% endblock %}
+
+{% block content %}
+<article class="detalle-viscera-container">
+  <div class="viscera-header">
+    <a href="{% url 'novedades' %}" class="btn-volver">← VOLVER AL DIARIO</a>
+    <div class="tag-wrapper"> <span class="tag-detalle">{{ noticia.tag }}</span>
+    </div>
+    <h1 class="title-noticia">{{ noticia.titulo|upper }}</h1>
+    <p class="fecha-noticia">{{ noticia.fecha|date:"d / m / Y" }} // NOISE CORE ARCHIVES</p>
+</div>
+
+    <div class="viscera-content-wrapper">
+        <div class="img-destacada">
+            <img src="{{ noticia.imagen.url }}" alt="{{ noticia.titulo }}">
+        </div>
+        
+        <div class="cuerpo-texto">
+            {{ noticia.contenido|linebreaks }}
+        </div>
+    </div>
+</article>
+
+<style>
+    /* --- CONTENEDOR PRINCIPAL --- */
+    .detalle-viscera-container {
+        padding: 180px 20px 100px; /* Espacio para que el menú no tape el título */
+        max-width: 1000px;
+        margin: 0 auto;
+        color: #eee;
+        background-color: #000;
+        position: relative;
+    }
+
+    /* --- CABECERA DE LA NOTICIA --- */
+    .viscera-header { 
+        margin-bottom: 60px; 
+        text-align: left; 
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* BOTÓN VOLVER (Separado) */
+    .btn-volver { 
+        display: inline-block;
+        margin-bottom: 30px; 
+        color: #888; 
+        text-decoration: none; 
+        font-family: 'Courier New', monospace; 
+        font-weight: bold;
+        font-size: 0.9rem;
+        transition: 0.3s;
+    }
+    .btn-volver:hover { 
+        color: #ff0000; 
+        text-shadow: 0 0 5px #ff0000; 
+        padding-left: 5px;
+    }
+
+    /* TAG (CRÓNICA, etc) */
+    .tag-detalle { 
+        color: #ff0000; 
+        font-family: 'Metal Mania', cursive; 
+        font-size: 1.4rem; 
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        text-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+    }
+
+    /* --- EL TÍTULO (BRILLA SIEMPRE, TIEMBLA AL HOVER) --- */
+    .title-noticia { 
+        font-family: 'Metal Mania', cursive; 
+        font-size: 4rem; 
+        color: #fff;
+        text-shadow: 0 0 15px #ff0000, 2px 2px 2px #000; 
+        border-bottom: 2px solid #ff0000; 
+        padding-bottom: 15px; 
+        margin: 0 0 15px 0;
+        line-height: 1.1;
+        text-transform: uppercase;
+        width: 100%;
+        display: block;
+        transition: 0.2s;
+    }
+
+    /* EFECTO TERREMOTO AL PASAR EL CURSOR */
+    .title-noticia:hover {
+        color: #ff0000;
+        text-shadow: 0 0 25px #ff0000, 0 0 5px #fff;
+        animation: earthquake 0.1s linear infinite;
+        cursor: crosshair; /* Cambia el puntero a una mira */
+    }
+
+    .fecha-noticia { 
+        color: #555; 
+        font-family: 'Courier New', monospace; 
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+    }
+
+    /* --- ANIMACIÓN DE VIBRACIÓN --- */
+    @keyframes earthquake {
+        0% { transform: translate(0, 0); }
+        25% { transform: translate(-2px, -2px); }
+        50% { transform: translate(2px, 2px); }
+        75% { transform: translate(-2px, 2px); }
+        100% { transform: translate(2px, -2px); }
+    }
+
+    /* --- IMAGEN Y CUERPO --- */
+   .img-destacada img { 
+        width: 100%; 
+        border: 1px solid #333; 
+        filter: grayscale(100%) contrast(120%); 
+        
+        /* --- ESTE ES EL CAMBIO --- */
+        margin-bottom: 10px; /* Reducimos de 40px a 10px */
+        
+        transition: 0.5s;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .img-destacada img:hover {
+        filter: grayscale(0%) contrast(110%);
+        border-color: #ff0000;
+        box-shadow: 0 0 20px rgba(255, 0, 0, 0.2);
+    }
+
+   .cuerpo-texto { 
+        font-family: 'Courier New', Courier, monospace; 
+        line-height: 1.8; 
+        font-size: 1.2rem; 
+        color: #ccc;
+        text-align: justify;
+        white-space: pre-wrap; 
+        
+        /* --- ESTE ES EL CAMBIO --- */
+        margin-top: 0; /* Aseguramos que el texto empiece pegado al contenedor */
+        padding-top: 0; 
+    }
+</style>
+{% endblock %}

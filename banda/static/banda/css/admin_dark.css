@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Eater&display=swap');
+
+/* --- VARIABLES MAESTRAS DE DJANGO ADMIN --- */
+:root {
+    --primary: #8b0000;          /* Rojo sangre oscuro */
+    --primary-fg: #ffffff;
+    
+    --header-bg: #000000;        /* Negro total para el header */
+    --header-color: #ff0000;     /* Rojo brillante para el texto */
+    
+    --breadcrumbs-bg: #1a1a1a;
+    
+    --body-bg: #0a0a0a;          /* Fondo del sitio */
+    --darkened-bg: #151515;
+    
+    --link-color: #ff4d4d;       /* Enlaces en rojo claro */
+    --link-hover-color: #ffffff;
+    
+    --button-bg: #8b0000;
+    --button-hover-bg: #ff0000;
+    
+    --message-success-bg: #1e0000;
+    --message-info-bg: #001e00;
+}
+
+/* --- AJUSTES EXTRA PARA EL LOOK MONSTRUOSO --- */
+
+/* Título principal con fuente metalera */
+#branding h1 {
+    color: #ff0000 !important;
+    font-family: 'Eater', cursive, serif;
+    text-shadow: 0 0 10px #ff0000;
+    font-size: 24px;
+}
+
+/* Sidebar (Barra lateral) */
+#nav-sidebar {
+    background-color: #000000 !important;
+    border-right: 2px solid #8b0000 !important;
+}
+
+/* Filas de las tablas */
+.results table tbody tr {
+    background-color: #0a0a0a !important;
+    border-bottom: 1px solid #222;
+}
+
+.results table tbody tr:hover {
+    background-color: #200000 !important; /* Brillo rojo al pasar el mouse */
+}
+
+/* Botones de acción (Añadir/Modificar) */
+.addlink, .changelink {
+    background-color: transparent !important;
+    color: #ff4d4d !important;
+}
+
+/* Quitar el degradado azul que viene por defecto */
+#header, .breadcrumbs {
+    background-image: none !important;
+}

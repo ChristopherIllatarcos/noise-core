@@ -1,0 +1,333 @@
+/* --- CONTENEDOR PRINCIPAL --- */
+.bunker-wrapper {
+    padding-top: 180px;
+    padding-bottom: 100px;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 100vh;
+}
+
+.bunker-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.title-bunker {
+    font-family: 'Metal Mania', cursive;
+    color: #fff;
+    font-size: 4.5rem;
+    text-shadow: 0 0 15px #ff0000;
+    margin: 0;
+}
+
+.subtitle-bunker {
+    color: #ff0000;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+/* --- EL GRID DE CUADROS MEDIANOS --- */
+.bunker-grid {
+    display: grid;
+    /* Esto crea los cuadros medianos automáticamente */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    justify-content: center;
+}
+
+/* --- LA TARJETA DE PRODUCTO --- */
+.producto-card {
+    background: rgba(15, 15, 15, 0.95);
+    border: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s ease;
+    height: 100%;
+}
+
+.producto-card:hover {
+    border-color: #ff0000;
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.2);
+}
+
+/* --- CONTROL DE IMAGEN --- */
+.producto-img-box {
+    position: relative;
+    width: 100%;
+    height: 300px; /* Altura fija para que todos los cuadros sean iguales */
+    overflow: hidden;
+    background: #000;
+}
+
+.producto-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Centra y corta la imagen para que no se estire */
+    filter: grayscale(0.5) brightness(0.7);
+    transition: 0.5s;
+}
+
+.producto-card:hover img {
+    filter: grayscale(0) brightness(1);
+    transform: scale(1.05);
+}
+
+/* --- INFO Y BOTONES --- */
+.producto-detalles {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.producto-nombre {
+    font-family: 'Metal Mania', cursive;
+    color: #fff;
+    font-size: 1.5rem;
+    margin: 0 0 10px 0;
+    letter-spacing: 1px;
+}
+
+.producto-precio {
+    color: #ff0000;
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-family: 'Courier New', monospace;
+}
+
+.producto-desc-corta {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    line-height: 1.4;
+    font-family: 'Courier New', monospace;
+}
+
+.btn-adquirir {
+    margin-top: auto; /* Empuja el botón al final del cuadro */
+    background: #8b0000;
+    color: #fff;
+    text-align: center;
+    padding: 12px;
+    text-decoration: none;
+    font-family: 'Metal Mania', cursive;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.btn-adquirir:hover {
+    background: #ff0000;
+    box-shadow: 0 0 15px #ff0000;
+}
+
+.btn-agotado {
+    margin-top: auto;
+    background: #222;
+    color: #555;
+    padding: 12px;
+    border: none;
+    cursor: not-allowed;
+    font-family: 'Metal Mania', cursive;
+}
+
+.overlay-agotado {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ff0000;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* --- SECCIÓN PRINCIPAL BÚNKER --- */
+#bunker-shop-section {
+    width: 100%;
+    min-height: 100vh;
+    padding-top: 220px;
+    padding-bottom: 100px;
+    background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                url('/static/banda/img/fondo-textura.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+.bunker-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.bunker-title-main {
+    text-align: center;
+    color: #fff;
+    font-family: 'Metal Mania', cursive;
+    font-size: 4.5rem;
+    text-shadow: 0 0 15px #ff0000;
+    margin-bottom: 50px;
+}
+
+/* GRID DE PRODUCTOS */
+.bunker-grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    justify-content: center;
+}
+
+.bunker-card {
+    background: rgba(15, 15, 15, 0.95);
+    border: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s ease;
+    overflow: hidden;
+}
+
+.bunker-card:hover {
+    border-color: #ff0000;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+    transform: translateY(-5px);
+}
+
+.bunker-img-wrapper {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    background: #0a0a0a;
+    position: relative;
+    padding: 20px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bunker-img-wrapper img {
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+    filter: brightness(0.7) grayscale(0.3);
+    transition: 0.5s;
+}
+
+.bunker-card:hover .bunker-img-wrapper img {
+    filter: brightness(1) grayscale(0);
+    transform: scale(1.05);
+}
+
+/* TEXTOS Y BOTONES */
+.bunker-info-body {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.bunker-prod-name {
+    font-family: 'Metal Mania', cursive;
+    color: #fff;
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+}
+
+.bunker-prod-price {
+    color: #ff0000;
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-family: 'Courier New', monospace;
+}
+
+.bunker-btn-buy {
+    background: #8b0000;
+    color: #fff;
+    text-align: center;
+    padding: 12px;
+    text-decoration: none;
+    font-family: 'Metal Mania', cursive;
+    transition: 0.3s;
+    border: none;
+    display: block;
+}
+
+.bunker-btn-buy:hover {
+    background: #ff0000;
+    box-shadow: 0 0 15px #ff0000;
+}
+
+/* --- SECCIÓN PRODUCCIONES MALIGNAS (CDs) --- */
+.seccion-cds {
+    padding: 80px 0;
+    background: #000;
+    text-align: center;
+}
+
+.grid-cds {
+    display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Esto ajusta el tamaño */
+    gap: 30px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.card-cd {
+    background: #111;
+    border: 1px solid #333;
+    padding: 20px;
+    transition: 0.3s;
+}
+
+.card-cd:hover {
+    border-color: #ff0000;
+    transform: scale(1.02);
+}
+
+.portada-cd {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.portada-cd img {
+    width: 100%;
+    height: auto;
+}
+
+.sticker-precio {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: #ff0000;
+    color: white;
+    padding: 5px 10px;
+    font-weight: bold;
+    transform: rotate(10deg);
+    box-shadow: 3px 3px 10px rgba(0,0,0,0.5);
+}
+
+.btn-comprar {
+    display: block;
+    margin-top: 15px;
+    padding: 10px;
+    border: 1px solid #ff0000;
+    color: #ff0000;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-comprar:hover {
+    background: #ff0000;
+    color: #000;
+}
+
+
+
+

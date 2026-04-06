@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACCESO AL ABISMO | NOISE CORE</title>
+    <link rel="stylesheet" href="{% static 'banda/css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body class="login-page-body">
+
+    <div class="login-full-overlay">
+        <div class="login-time-bar-container">
+            <div class="login-time-bar-progress" id="timeBar"></div>
+        </div>
+
+        <div class="login-portal-container">
+            <div class="login-header">
+                <img src="{% static 'banda/img/logo_portada.png' %}" alt="Acceso" class="skull-portal-img">
+                <h1 class="login-title-metal">ACCESO RESTRINGIDO</h1>
+            </div>
+
+            <form method="post" action="{% url 'login_exclusivo' %}" class="login-form-horror" id="loginForm" autocomplete="off">
+                {% csrf_token %}
+                
+                <div class="input-container">
+                    <input type="text" name="username" id="userInput" placeholder="IDENTIDAD" required autofocus class="input-horror">
+                </div>
+
+                <div class="input-container" style="position: relative; width: 100%; display: flex; align-items: center;">
+    <input type="password" name="password" id="passInput" placeholder="CLAVE DEL RITUAL" required class="input-horror" style="width: 100%; padding-right: 45px;">
+    
+   <i class='bx bx-show' id="toggleIcon" 
+   style="position: absolute; right: 15px; top: 15px; cursor: pointer; color: #ff0000; font-size: 1.4rem; z-index: 100;">
+   </i>
+</div>
+
+                <button type="submit" class="btn-portal-entrar">ENTRAR AL ABISMO</button>
+                
+                <div class="login-extra-links">
+                    <a href="{% url 'registro' %}" class="link-horror-subtle">UNIRSE AL CULTO (REGISTRO)</a>
+                    <span class="separator">|</span>
+                    <a href="{% url 'password_reset' %}" class="link-horror-subtle">¿PERDISTE LA LLAVE?</a>
+                </div>
+            </form>
+
+            <a href="{% url 'index' %}" class="link-volver-portal">← VOLVER AL MUNDO REAL</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Barra de tiempo estética
+            const timeBar = document.getElementById('timeBar');
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 1;
+                if (timeBar) timeBar.style.width = progress + '%';
+                if (progress >= 100) clearInterval(interval);
+            }, 50);
+
+            // 2. Saltar de Identidad a Clave con Enter
+            const userInput = document.getElementById('userInput');
+            const passInput = document.getElementById('passInput');
+            if (userInput && passInput) {
+                userInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        passInput.focus();
+                    }
+                });
+            }
+
+            // 3. DETECTOR DE ERRORES (Vía Messages de Django)
+            {% if messages %}
+                {% for message in messages %}
+                    Swal.fire({
+                        title: 'ACCESO DENEGADO',
+                        text: "{{ message }}",
+                        icon: 'error',
+                        background: '#1a1a1a',
+                        color: '#ff0000',
+                        confirmButtonColor: '#8b0000',
+                        confirmButtonText: 'REINTENTAR RITUAL'
+                    });
+                {% endfor %}
+            {% endif %}
+        });
+    </script>
+
+ 
+   <script src="{% static 'banda/js/main_login.js' %}?v=1.1"></script>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+{% extends 'banda/index.html' %}
+{% load static %}
+
+{% block title %}FECHAS DE INVASIÓN | NOISE CORE{% endblock %}
+
+{% block seccion_culto %}
+{% endblock %}
+
+{% block content %}
+<div id="tour-ritual-page">
+    <div class="tour-blood-overlay"></div>
+    
+    <div class="tour-content-wrapper">
+        <h1 class="tour-title-horror">PRÓXIMOS RITUALES</h1>
+        
+        <div class="tour-list-container">
+            {% for fecha in fechas %}
+            <div class="tour-card-brutal">
+                <div class="tour-date-glitch">
+                    <span class="day">{{ fecha.fecha|date:"d" }}</span>
+                    <span class="month">{{ fecha.fecha|date:"M"|upper }}</span>
+                </div>
+
+                <div class="tour-details">
+                    <h2 class="city-name">{{ fecha.ciudad|upper }}</h2>
+                    <p class="venue-name">{{ fecha.recinto|upper }}</p>
+                </div>
+
+                <div class="tour-status-box">
+                    {% if fecha.disponible %}
+                        <a href="{{ fecha.link_entradas }}" class="btn-survive" target="_blank">SOBREVIVIR</a>
+                    {% else %}
+                        <span class="status-exterminated">EXTERMINADO</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+                <p class="no-rituals">EL SILENCIO ES ABSOLUTO POR AHORA...</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

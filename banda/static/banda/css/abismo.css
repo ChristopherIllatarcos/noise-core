@@ -1,0 +1,99 @@
+/* RESET DE CONTENEDORES */
+
+body { background: yellow !important; }
+
+.abismo-page-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    /* IMPORTANTE: fondo transparente para ver las calaveras */
+    background: transparent !important; 
+    padding-top: 180px; /* Espacio para el menú cápsula */
+    padding-bottom: 100px;
+}
+
+.abismo-container {
+    width: 90%;
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.abismo-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+/* ANIMACIÓN TERREMOTO */
+@keyframes terremoto {
+    0% { transform: translate(0,0); }
+    10% { transform: translate(-2px, 2px); }
+    30% { transform: translate(3px, -1px); }
+    50% { transform: translate(-1px, 2px); }
+    100% { transform: translate(0,0); }
+}
+
+.efecto-terremoto {
+    font-family: 'Metal Mania', cursive;
+    font-size: 5rem;
+    color: #fff;
+    text-shadow: 0 0 20px #ff0000;
+    animation: terremoto 0.2s linear infinite;
+}
+
+/* TIMELINE Y TARJETAS */
+.timeline {
+    border-left: 2px solid #333;
+    padding-left: 50px;
+    position: relative;
+    width: 100%;
+}
+
+.hito {
+    margin-bottom: 100px;
+    position: relative;
+}
+
+.punto-ritual {
+    position: absolute;
+    left: -60px;
+    top: 25px;
+    width: 18px;
+    height: 18px;
+    background: #ff0000;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #ff0000;
+}
+
+.anio-texto {
+    font-family: 'Metal Mania', cursive;
+    font-size: 4rem;
+    color: #333;
+    display: block;
+    transition: 0.3s;
+}
+
+.hito-card {
+    background: rgba(10, 10, 10, 0.85); /* Semitransparente oscuro */
+    border-left: 4px solid #ff0000;
+    padding: 25px;
+    backdrop-filter: blur(5px);
+}
+
+.hito:hover .anio-texto {
+    color: #fff;
+    text-shadow: 0 0 10px #ff0000;
+}
+
+.img-abismo {
+    width: 100%;
+    filter: grayscale(1) brightness(0.6);
+    transition: 0.5s;
+}
+
+.hito-card:hover .img-abismo {
+    filter: grayscale(0) brightness(1);
+}

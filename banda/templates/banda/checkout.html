@@ -1,0 +1,148 @@
+{% extends 'banda/index.html' %}
+{% load static %}
+
+{% block title %}DATOS DE ENVÍO | NOISE CORE{% endblock %}
+
+{% block seccion_culto %}{% endblock %}
+{% block seccion_archivos_index %}{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 100px 20px; color: white; min-height: 80vh;">
+    <h1 style="font-family: 'Metal Mania'; color: #ff0000; font-size: 3rem; text-align: center; margin-bottom: 40px;">
+        FINALIZAR EMBARQUE
+    </h1>
+
+    <div style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px;">
+        
+        <div style="background: rgba(15,15,15,0.9); border: 1px solid #333; padding: 25px; height: fit-content;">
+            <h3 style="font-family: 'Metal Mania'; border-bottom: 1px solid #ff0000; padding-bottom: 10px; margin-bottom: 20px;">TU PEDIDO</h3>
+            {% for key, item in carrito.items %}
+            <div style="display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 0.9rem;">
+                <span>{{ item.titulo|upper }} <span style="color: #666;">x{{ item.cantidad }}</span></span>
+                <span style="color: #ff0000;">${{ item.precio }}</span>
+            </div>
+            {% endfor %}
+            <div style="border-top: 1px solid #333; padding-top: 15px; margin-top: 15px; display: flex; justify-content: space-between;">
+                <strong style="font-size: 1.2rem;">TOTAL:</strong>
+                <strong style="font-size: 1.2rem; color: #ff0000;">${{ importe_total_carro }}</strong>
+            </div>
+        </div>
+
+        <div style="background: #111; border: 2px solid #ff0000; padding: 35px; box-shadow: 0 0 20px rgba(255,0,0,0.1);">
+            <form method="POST">
+                {% csrf_token %}
+                
+                <h3 style="margin-bottom: 25px; color: #eee; font-family: 'Metal Mania';">DATOS DEL RECEPTOR</h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div style="grid-column: 1 / -1;">
+                        <label style="color: #ff0000; font-family: 'Metal Mania'; display: block; margin-bottom: 8px; text-transform: uppercase; font-size: 1.1rem;">Nombre Completo</label>
+                        <input type="text" name="nombre_completo" required style="width: 100%; background: #000; border: 1px solid #ff0000; color: white; padding: 10px; outline: none; border-radius: 0;">
+                    </div>
+
+                    <div>
+                        <label style="color: #ff0000; font-family: 'Metal Mania'; display: block; margin-bottom: 8px; text-transform: uppercase; font-size: 1.1rem;">RUT</label>
+                        <input type="text" name="rut" placeholder="12.345.678-9" required style="width: 100%; background: #000; border: 1px solid #ff0000; color: white; padding: 10px; outline: none; border-radius: 0;">
+                    </div>
+
+                    <div>
+                        <label style="color: #ff0000; font-family: 'Metal Mania'; display: block; margin-bottom: 8px; text-transform: uppercase; font-size: 1.1rem;">Email</label>
+                        <input type="email" name="email" required style="width: 100%; background: #000; border: 1px solid #ff0000; color: white; padding: 10px; outline: none; border-radius: 0;">
+                    </div>
+
+                    {% if hay_merch %}
+                    <div style="grid-column: 1 / -1;">
+                        <label style="color: #ff0000; font-family: 'Metal Mania'; display: block; margin-bottom: 8px; text-transform: uppercase; font-size: 1.1rem;">Selecciona tu Talla</label>
+                        <select name="talla" required style="width: 100%; background: #000; border: 1px solid #ff0000; color: white; padding: 10px; height: 45px; outline: none; border-radius: 0;">
+                            <option value="" disabled selected>Escoge una talla...</option>
+                            <option value="S">Talla S</option>
+                            <option value="M">Talla M</option>
+                            <option value="L">Talla L</option>
+                            <option value="XL">Talla XL</option>
+                            <option value="XXL">Talla XXL</option>
+                        </select>
+                    </div>
+                    {% else %}
+                        <input type="hidden" name="talla" value="N/A">
+                    {% endif %}
+
+                    <div>
+                        <label style="color: #ff0000; font-family: 'Metal Mania'; display: block; margin-bottom: 8px; text-transform: uppercase; font-size: 1.1rem;">Teléfono</label>
+                        <input type="text" name="telefono" placeholder="+569..." required style="width: 100%; background: #000; border: 1px solid #ff0000; color: white; padding: 10px; outline: none; border-radius: 0;">
+                    </div>
+
+                    <div style="grid-column: 1 / -1;">
+                        <label style="color: #ff0000; font-family: 'Metal Mania'; display: block; margin-bottom: 8px; text-transform: uppercase; font-size: 1.1rem;">Dirección de Envío</label>
+                        <input type="text" name="direccion" placeholder="Calle, Número, Depto" required style="width: 100%; background: #000; border: 1px solid #ff0000; color: white; padding: 10px; outline: none; border-radius: 0;">
+                    </div>
+
+                    <div>
+                        <label style="color: #ff0000; font-family: 'Metal Mania'; display: block; margin-bottom: 8px; text-transform: uppercase; font-size: 1.1rem;">Comuna</label>
+                        <input type="text" name="comuna" required style="width: 100%; background: #000; border: 1px solid #ff0000; color: white; padding: 10px; outline: none; border-radius: 0;">
+                    </div>
+
+                    <div>
+                        <label style="color: #ff0000; font-family: 'Metal Mania'; display: block; margin-bottom: 8px; text-transform: uppercase; font-size: 1.1rem;">Región</label>
+                        <input type="text" name="region" required style="width: 100%; background: #000; border: 1px solid #ff0000; color: white; padding: 10px; outline: none; border-radius: 0;">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-confirmar-brutal">
+                    CONFIRMAR PEDIDO 
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* DEFINIMOS LA ANIMACIÓN DE BRILLO 'latente' */
+    @keyframes pulsoBrillo {
+        0% {
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.4);
+        }
+        50% {
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.8);
+        }
+        100% {
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.4);
+        }
+    }
+
+    /* ESTILO BRUTAL PARA EL BOTÓN */
+    .btn-confirmar-brutal {
+        width: 100%; 
+        background: #000;          /* Fondo negro para que resalte el borde */
+        color: #ff0000;            /* Texto rojo metal */
+        border: 2px solid #ff0000; /* Borde rojo sólido */
+        padding: 18px;             /* Un poco más alto para imponer */
+        font-family: 'Metal Mania'; 
+        font-size: 1.6rem;         /* Más grande */
+        cursor: pointer; 
+        margin-top: 25px; 
+        font-weight: bold; 
+        border-radius: 0;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        transition: 0.4s ease; /* Transición suave para todos los efectos */
+        
+        /* APLICAMOS LA ANIMACIÓN DE PULSO DE BRILLO AUTOMÁTICO */
+        animation: pulsoBrillo 2.5s infinite; 
+    }
+
+    /* EFECTO HOVER: AL PASAR EL MOUSE, EL BOTÓN SE VUELVE INCANDESCENTE */
+    .btn-confirmar-brutal:hover {
+        background: #ff0000;    /* Se invierte: fondo rojo sangre */
+        color: #000;            /* Texto negro total */
+        transform: translateY(-3px); /* Pequeña elevación */
+        box-shadow: 0 0 35px rgba(255, 0, 0, 1) !important; /* Brillo máximo */
+        font-size: 1.65rem;     /* Crece imperceptiblemente */
+    }
+
+    /* EFECTO ACTIVE: AL PRESIONARLO, COMO SI SE DERRIBIERA EL METAL */
+    .btn-confirmar-brutal:active {
+        transform: translateY(1px);
+        box-shadow: 0 0 15px rgba(255, 0, 0, 0.8) !important;
+    }
+</style>
+{% endblock %}

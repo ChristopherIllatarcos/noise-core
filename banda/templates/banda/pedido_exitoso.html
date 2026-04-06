@@ -1,0 +1,15 @@
+{% extends 'banda/index.html' %}
+
+{% block seccion_culto %}
+{% endblock %}
+{% block seccion_archivos_index %}
+{% endblock %}
+
+
+{% block content %}
+<div style="text-align: center; padding: 150px 20px; color: white;">
+    <h1 style="font-family: 'Metal Mania'; color: #00ff00; font-size: 4rem;">¡PEDIDO RECIBIDO!</h1>
+    <p style="font-size: 1.5rem; margin-bottom: 30px;">Te enviamos un correo con las instrucciones para completar el pago.</p>
+    <a href="{% url 'bunker' %}" style="color: #ff0000; text-decoration: underline;">Volver al Búnker</a>
+</div>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'banda/index.html' %}
+{% load static %}
+
+{% block seccion_culto %}{% endblock %}
+{% block seccion_archivos_index %}{% endblock %}
+
+{% block title %}EL BÚNKER - MERCHANDISING | NOISE CORE{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'banda/css/bunker.css' %}">
+{% endblock %}
+
+{% block content %}
+<div id="bunker-shop-section">
+
+        <div class="status-carro" style="display: flex; justify-content: flex-end; margin-bottom: 20px; max-width: 1200px; margin-left: auto; margin-right: auto; padding: 0 20px;">
+        <a href="{% url 'ver_carro' %}" style="text-decoration: none;"> 
+            <div style="background: rgba(255,0,0,0.2); border: 1px solid #ff0000; padding: 10px 20px; color: white; font-family: 'Metal Mania'; cursor: pointer; transition: 0.3s;" onmouseover="this.style.background='rgba(255,0,0,0.4)'" onmouseout="this.style.background='rgba(255,0,0,0.2)'">
+                <i class="fas fa-shopping-cart" style="color: #ff0000;"></i> 
+                VER CARRO: <span style="color: #ff0000; font-size: 1.5rem;">${{ importe_total_carro }}</span>
+            </div>
+        </a>
+    </div>
+
+
+
+    <div class="bunker-container">
+        <h1 class="bunker-title-main">BUNKER: MERCHANDISING</h1>
+
+        <div class="bunker-grid-layout">
+            {% for producto in productos %}
+            <article class="bunker-card">
+                <div class="bunker-img-wrapper">
+                    <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+                </div>
+<div class="bunker-info-body">
+    <h2 class="bunker-prod-name">{{ producto.nombre|upper }}</h2>
+    <p class="bunker-prod-price">${{ producto.precio }} CLP</p>
+    
+    <a href="{% url 'detalle_producto' producto.id %}" style="color: #888; text-decoration: underline; font-size: 0.9rem; display: block; margin-bottom: 10px;">
+        Ver tallas y material
+    </a>
+
+    {% if producto.stock %} 
+        <a href="{% url 'agregar_al_carro' 'merch' producto.id %}" class="bunker-btn-buy">ADQUIRIR</a>
+    {% endif %}
+</div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<section class="seccion-cds">
+
+
+    <h2 class="bunker-title-main" style="font-size: 3rem;">DISCOGRAFÍA</h2>
+    
+  <div class="grid-cds">
+    {% for cd in cds %}
+        <div class="card-cd">
+            <div class="portada-cd">
+                <img src="{{ cd.imagen.url }}" alt="{{ cd.titulo }}">
+                <div class="sticker-precio">${{ cd.precio }}</div>
+            </div>
+            <div class="info-cd">
+                <h3 style="color: white; font-family: 'Metal Mania';">{{ cd.titulo|upper }}</h3>
+                <p style="color: #888;">{{ cd.descripcion_corta }}</p>
+                
+                {% if cd.disponible %} 
+                    <a href="{% url 'agregar_al_carro' 'cd' cd.id %}" class="bunker-btn-buy">
+                        AÑADIR CD
+                    </a>
+                {% else %}
+                    <span class="btn-comprar" style="opacity: 0.5; border: 1px solid #ff0000; color: #ff0000; cursor: not-allowed; display: block; text-align: center; padding: 10px;">
+                        AGOTADO
+                    </span>
+                {% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <p style="color: #666; grid-column: 1/-1; text-align: center;">Próximamente más copias físicas...</p>
+    {% endfor %}
+</div>
+</section>
+{% endblock %}

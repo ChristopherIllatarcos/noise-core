@@ -1,0 +1,254 @@
+{% extends 'banda/index.html' %}
+{% load static %}
+
+{% block title %}TU CARRO DE COMBATE | NOISE CORE{% endblock %}
+
+{% block seccion_culto %}
+{% endblock %}
+{% block seccion_archivos_index %}
+{% endblock %}
+    
+
+{% block content %}
+<div class="container" style="padding: 100px 20px; color: white; min-height: 80vh;">
+    <h1 style="font-family: 'Metal Mania'; color: #ff0000; font-size: 3.5rem; text-align: center; margin-bottom: 50px; text-shadow: 0 0 15px rgba(255,0,0,0.5);">
+        TU CARRO DE COMPRA  
+    </h1>
+
+    <div class="container-bunker-brutal" style="max-width: 900px; margin: 0 auto; background: rgba(10,10,10,0.95); padding: 30px;">
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+            <thead style="border-bottom: 2px solid #ff0000; font-family: 'Metal Mania'; color: #888; font-size: 1.2rem;">
+                <tr>
+                    <th style="padding: 10px; text-align: left;">DISCO</th>
+                    <th style="padding: 10px; text-align: center;">CANTIDAD</th>
+                    <th style="padding: 10px; text-align: right;">SUBTOTAL</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for key, value in carrito.items %}
+                <tr style="border-bottom: 1px solid #222;">
+                    <td style="padding: 20px 10px; display: flex; align-items: center; gap: 15px;">
+                        <img src="{{ value.imagen }}" style="width: 70px; height: 70px; object-fit: cover; border: 1px solid #ff0000;">
+                        <div>
+                            <strong style="display: block; font-size: 1.1rem;">{{ value.titulo|upper }}</strong>
+                            <small style="color: #888;">${{ value.precio }} c/u</small>
+                        </div>
+                    </td>
+                    <td style="padding: 10px; text-align: center; font-size: 1.3rem; font-family: 'Metal Mania';">
+                        {{ value.cantidad }}
+                    </td>
+                    <td style="padding: 10px; text-align: right; color: #ff0000; font-weight: bold; font-size: 1.2rem;">
+                        ${{ value.precio }}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" style="padding: 50px; text-align: center; color: #666; font-family: 'Metal Mania'; font-size: 1.5rem;">
+                        EL CARRO ESTÁ VACÍO. VOLVER AL BÚNKER.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% if carrito %}
+        <div style="text-align: right; border-top: 2px solid #ff0000; padding-top: 20px;">
+            <h2 style="font-family: 'Metal Mania'; color: #ff0000; font-size: 2.2rem;">TOTAL: ${{ importe_total_carro }} CLP</h2>
+            
+            <div style="margin-top: 40px; display: flex; justify-content: space-between; align-items: center;">
+                <a href="{% url 'limpiar_carro' %}" class="link-vaciar-total-style">VACIAR CARRO</a>
+                
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <a href="{% url 'bunker' %}" class="btn-seguir-brutal">SEGUIR COMPRANDO</a>
+                    <a href="/bunker/checkout/" class="btn-finalizar-brutal">FINALIZAR PEDIDO</a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div style="text-align: center;">
+            <a href="{% url 'bunker' %}" class="btn-finalizar-brutal">VOLVER AL BÚNKER</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    /* ANIMACIÓN DE PULSO DE SANGRE */
+    @keyframes pulsoBrilloFinalizar {
+        0% { box-shadow: 0 0 10px rgba(255, 0, 0, 0.4); }
+        50% { box-shadow: 0 0 25px rgba(255, 0, 0, 0.8); }
+        100% { box-shadow: 0 0 10px rgba(255, 0, 0, 0.4); }
+    }
+
+    .btn-finalizar-brutal {
+        background: #000;
+        color: #ff0000;
+        border: 2px solid #ff0000;
+        padding: 15px 40px;
+        text-decoration: none;
+        font-family: 'Metal Mania';
+        font-size: 1.5rem;
+        font-weight: bold;
+        display: inline-block;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        transition: all 0.4s ease;
+        animation: pulsoBrilloFinalizar 2.5s infinite; /* Brillo latente constante */
+    }
+
+    .btn-finalizar-brutal:hover {
+        background: #ff0000; /* Fondo rojo sólido al tocarlo */
+        color: #000;         /* Texto negro */
+        transform: translateY(-3px); /* Elevación */
+        box-shadow: 0 0 40px rgba(255, 0, 0, 1) !important; /* Brillo máximo incandescente */
+    }
+
+    .btn-finalizar-brutal:active {
+        transform: translateY(1px);
+    }
+
+    .link-vaciar-brutal {
+        color: #ff0000;            /* Rojo Noise Core */
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: bold;
+        letter-spacing: 1px;       /* Espaciado inicial */
+        text-transform: uppercase;
+        transition: all 0.4s ease; /* Transición suave para la expansión */
+        display: inline-block;
+    }
+
+    .link-vaciar-brutal:hover {
+        color: #fff;               /* Cambia a blanco al expandirse para resaltar */
+        letter-spacing: 4px;       /* EFECTO DE EXPANSIÓN: las letras se separan */
+        text-shadow: 0 0 8px #ff0000; /* Brillo rojo alrededor de las letras */
+        transform: scale(1.1);     /* Crece un poquito el tamaño general */
+        cursor: pointer;
+    }
+
+    /* Estilo para el botón SEGUIR COMPRANDO */
+.btn-seguir-brutal {
+        background: #333;
+        color: #eee;
+        padding: 15px 30px; 
+        text-decoration: none;
+        font-weight: bold;
+        border: 2px solid #444;
+        display: inline-flex;
+        align-items: center;
+        transition: all 0.4s ease;
+        text-transform: uppercase;
+        
+        /* CAMBIO DE LETRA AQUÍ */
+        font-family: 'Metal Mania', cursive;
+        font-size: 1.4rem; /* Subimos un poco para que iguale al botón rojo */
+        letter-spacing: 1px;
+    }
+
+.btn-seguir-brutal:hover {
+        background: #000;
+        color: #fff;
+        border-color: #666;
+        transform: translateY(-3px);
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        cursor: pointer;
+    }
+
+    /* Mantenemos el botón de FINALIZAR que ya teníamos para que veas el conjunto */
+.btn-finalizar-brutal {
+        background: #000;
+        color: #ff0000;
+        border: 2px solid #ff0000;
+        padding: 15px 40px;
+        text-decoration: none;
+        font-family: 'Metal Mania', cursive;
+        font-size: 1.5rem;
+        font-weight: bold;
+        display: inline-flex;
+        align-items: center;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        transition: all 0.4s ease;
+        animation: pulsoBrilloFinalizar 2.5s infinite;
+    }
+
+    .btn-finalizar-brutal:hover {
+        background: #ff0000;
+        color: #000;
+        box-shadow: 0 0 40px rgba(255, 0, 0, 1) !important;
+    }
+
+    .link-vaciar-total-style {
+        font-family: 'Metal Mania', cursive;
+        color: #ff0000 !important; /* Rojo Puro Noise Core */
+        text-decoration: none;
+        font-size: 1.1rem; /* O el tamaño que tengas */
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        
+        /* ELIMINAMOS CUALQUIER SOMBRA */
+        text-shadow: none !important; 
+        box-shadow: none !important;
+        
+        transition: all 0.4s ease; /* Transición suave para la expansión */
+        display: inline-block;
+    }
+
+.link-vaciar-total-style:hover {
+        /* MANTIENE EL EFECTO DE EXPANSIÓN, PERO TODO EN ROJO */
+        letter-spacing: 3px;         /* Expansión de letras */
+        color: #ff3333 !important;    /* Rojo un poco más vivo para el hover */
+        
+        /* SIGUE SIN SOMBRAS NI BLANCOS */
+        text-shadow: none !important; 
+        box-shadow: none !important;
+        
+        transform: scale(1.05);       /* Crece un poquito el tamaño general */
+        cursor: pointer;
+    }
+
+    /* ESTILO PARA EL TOTAL (TOTAL: $12000 CLP) */
+    .seccion-total h2 {
+        font-family: 'Metal Mania', cursive;
+        color: #ff0000 !important; /* Rojo Puro */
+        font-size: 1.8rem; /* O el tamaño que tengas */
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        
+        /* ELIMINAMOS CUALQUIER SOMBRA */
+        text-shadow: none !important; 
+        box-shadow: none !important;
+    }
+
+ @keyframes latidoBunker {
+        0% { box-shadow: 0 0 20px rgba(255, 0, 0, 0.5); border-color: #660000; }
+        50% { box-shadow: 0 0 60px rgba(255, 0, 0, 0.8); border-color: #ff0000; }
+        100% { box-shadow: 0 0 20px rgba(255, 0, 0, 0.5); border-color: #660000; }
+    }
+
+    .container-bunker-brutal {
+        border: 2px solid #ff0000 !important;
+        animation: latidoBunker 3s infinite ease-in-out !important;
+        position: relative;
+        background: rgba(0, 0, 0, 0.95) !important;
+        /* Esto hace que el contenedor flote sobre las calaveras */
+        z-index: 5;
+    }
+
+    /* Mejora para los textos del total y vaciar (Puro Rojo) */
+    .link-vaciar-total-style {
+        font-family: 'Metal Mania', cursive;
+        color: #ff0000 !important;
+        text-decoration: none;
+        transition: 0.3s;
+        text-shadow: none !important;
+    }
+
+    .link-vaciar-total-style:hover {
+        letter-spacing: 3px;
+        color: #fff !important;
+    }
+
+</style>
+
+{% endblock %}

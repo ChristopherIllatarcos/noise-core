@@ -1,0 +1,131 @@
+{% extends 'banda/index.html' %}
+{% load static %}
+
+{% block title %}MÚSICA | NOISE CORE{% endblock %}
+
+{% block seccion_culto %}{% endblock %}
+{% block seccion_archivos_index %}{% endblock %}
+
+{% block content %}
+
+<style>
+    /* 1. SACAR EL FONDO NEGRO */
+    .header-ritual {
+        text-align: center;
+        padding: 40px 0;
+        background: transparent !important; /* Quita el fondo negro */
+    }
+
+    .titulo-ritual {
+        font-family: 'Eater', cursive; 
+        color: #ff0000;
+        font-size: 3.5rem;
+        text-transform: uppercase;
+        display: inline-block !important; /* Permite que el elemento se mueva */
+        margin: 0;
+        transition: 0.2s;
+        cursor: default;
+        text-shadow: none; /* Sin brillo por defecto */
+    }
+
+    /* 2. EFECTO SOLO AL PASAR EL CURSOR (HOVER) */
+    .titulo-ritual:hover {
+        /* EL BRILLO */
+        text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 40px #ff0000 !important;
+        
+        /* EL TEMBLOR */
+        animation: shake-titular 0.1s infinite !important;
+    }
+
+    /* Definición de la animación de vibración */
+    @keyframes shake-titular {
+        0% { transform: translate(1px, 1px) rotate(0deg); }
+        20% { transform: translate(-2px, -1px) rotate(-1deg); }
+        40% { transform: translate(-2px, 1px) rotate(1deg); }
+        60% { transform: translate(2px, 2px) rotate(0deg); }
+        80% { transform: translate(-1px, -2px) rotate(1deg); }
+        100% { transform: translate(1px, 1px) rotate(-1deg); }
+    }
+</style>
+
+<div class="blood-line-separator"></div>
+
+<section class="music-page-wrapper">
+    <h2 class="title-metal">RITUALES AUDIOVISUALES</h2>
+    
+    <div class="video-grid">
+        {% for video in videos %}
+        <div class="video-item shadow-red">
+            <h3 class="video-subtitle">{{ video.subtitulo|upper }}</h3>
+            <div class="video-container">
+                <iframe 
+                    src="https://www.youtube-nocookie.com/embed/{{ video.youtube_id }}" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="album-section">
+    <h2 class="title-metal">ESCUCHA NUESTRO MATERIAL</h2>
+    
+    {% if discos %}
+        {% for disco in discos %}
+        <div class="album-container shadow-red" style="margin-bottom: 60px;">
+            <div class="album-cover">
+                <img src="{{ disco.portada.url }}" alt="{{ disco.titulo }}">
+                <div class="vinyl-effect"></div>
+            </div>
+
+            <div class="tracklist">
+                <h3 style="color: #8b0000; font-family: 'Eater', cursive; margin-bottom: 20px; text-shadow: 2px 2px 5px #000;">
+                    {{ disco.titulo|upper }}
+                </h3>
+                
+                {% for cancion in disco.canciones.all %}
+                <div class="track-item">
+                    <div class="track-info">
+                        <span class="track-number">{{ cancion.numero|stringformat:"02d" }}</span>
+                        <span class="track-name">{{ cancion.nombre|upper }}</span>
+                    </div>
+                    <audio controls>
+                        <source src="{{ cancion.archivo_audio.url }}" type="audio/mpeg">
+                    </audio>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p style="color: white; text-align: center; font-family: 'Courier New';">El abismo está en silencio por ahora...</p>
+    {% endif %}
+</section>
+
+<section class="archivo-slayer-musica">
+    <div class="header-ritual">
+        <h1 class="titulo-ritual">DISCOGRAFÍA</h1>
+    </div>
+
+    <div class="grid-slayer-musica">
+        {% for disco in discos %}
+        <div class="card-album-slayer">
+            <div class="marco-foto">
+                <img src="{{ disco.portada.url }}" alt="{{ disco.titulo }}">
+                
+                <div class="capa-bunker">
+                    <a href="/bunker/" class="boton-bunker">IR AL BÚNKER</a>
+                </div>
+            </div>
+            <p class="txt-slayer-abajo">{{ disco.titulo|upper }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+
+{% endblock %}

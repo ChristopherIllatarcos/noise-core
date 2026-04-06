@@ -1,0 +1,38 @@
+{% extends 'banda/index.html' %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'banda/css/style.css' %}">
+{% endblock %}
+
+{% block seccion_culto %}
+{% endblock %}
+
+{% block seccion_archivos_index %}
+{% endblock %}
+
+{% block content %}
+<section class="visceras-section">
+    <h1 class="title-metal">VÍSCERAS PUTREFACTAS</h1>
+    <p class="subtitle-fanzine">EL DIARIO DEL RUIDO Y LAS ENTRAÑAS DE NOISE CORE</p>
+
+    <div class="fanzine-grid">
+        {% for noticia in novedades %}
+        <article class="fanzine-item">
+            <div class="fanzine-img-wrapper">
+                <img src="{{ noticia.imagen.url }}" alt="{{ noticia.titulo }}" class="img-viscera">
+                <span class="fanzine-tag">{{ noticia.tag }}</span>
+            </div>
+            <div class="fanzine-body">
+                <span class="fanzine-date">{{ noticia.fecha|date:"d M // Y" }}</span>
+                <h3>{{ noticia.titulo|upper }}</h3>
+                <p>{{ noticia.contenido|truncatewords:25 }}</p>
+                <a href="{% url 'detalle_novedad' noticia.slug %}" class="btn-leer">DESENTERRAR +</a>
+            </div>
+        </article>
+        {% empty %}
+        <p style="color: #666; font-family: 'Courier New';">Aún no hay entrañas que mostrar...</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

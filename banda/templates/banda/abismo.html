@@ -1,0 +1,190 @@
+{% extends 'banda/index.html' %}
+{% load static %}
+
+{% block title %}EL ABISMO | NOISE CORE{% endblock %}
+
+{% block seccion_culto %}
+{% endblock %}
+{% block seccion_archivos_index %}
+{% endblock %}
+
+{% block content %}
+<style>
+    /* RESET Y FONDO */
+    .abismo-page-wrapper {
+        width: 100% !important;
+        min-height: 100vh;
+        display: flex !important;
+        justify-content: center !important;
+        padding-top: 180px !important; /* Espacio para el menú */
+        background: transparent !important;
+    }
+
+    .abismo-container {
+        width: 90% !important;
+        max-width: 800px !important;
+        margin: 0 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+
+    /* TÍTULO: EFECTO TERREMOTO (Mejorado) */
+    @keyframes terremoto {
+        0% { transform: translate(0,0); }
+        20% { transform: translate(-3px, 3px) rotate(-1deg); }
+        40% { transform: translate(-3px, -3px) rotate(1deg); }
+        60% { transform: translate(3px, 3px) rotate(-1deg); }
+        80% { transform: translate(3px, -3px) rotate(1deg); }
+        100% { transform: translate(0,0); }
+    }
+
+    /* ESTILO BASE DEL TÍTULO (Quieto y Rojo) */
+    .title-metal-abismo {
+        font-family: 'Metal Mania', cursive;
+        font-size: 5rem;
+        color: #ff0000; /* Color rojo de la banda */
+        text-shadow: 0 0 15px #ff0000, 0 0 30px #8b0000; /* Brillo base */
+        text-align: center;
+        margin: 0;
+        transition: all 0.2s ease-in-out;
+        cursor: default;
+        display: inline-block;
+    }
+
+    /* EFECTO CUANDO PASAS EL CURSOR (Tiembla y brilla más) */
+    .title-metal-abismo:hover {
+        animation: terremoto 0.1s linear infinite !important;
+        color: #ff3333; /* Un rojo un poco más vivo en hover */
+        text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000, 0 0 60px #8b0000;
+        transform: scale(1.05); /* Crece un poquito para dar impacto */
+    }
+
+    .subtitle-archivo {
+        color: #ff0000;
+        letter-spacing: 3px; /* Espaciado base */
+        font-weight: bold;
+        text-align: center;
+        margin-top: 10px;
+        font-family: 'Courier New', monospace;
+        transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Transmisión suave de estiramiento */
+        cursor: crosshair; /* Cambia el cursor a una mira para más estilo */
+        display: block;
+        opacity: 0.8;
+    }
+    /* EFECTO DE ESTIRAMIENTO AL PASAR EL CURSOR */
+    .subtitle-archivo:hover {
+        letter-spacing: 12px; /* Aquí controlas qué tanto se estira hacia los lados */
+        color: #ff0000; /* Cambia a blanco para que resalte el efecto */
+        text-shadow: 0 0 10px #ff0000;
+        opacity: 1;
+    }
+
+    /* TIMELINE */
+    .timeline {
+        border-left: 2px solid #333;
+        padding-left: 50px;
+        width: 100%;
+        margin-top: 80px;
+        position: relative;
+    }
+
+    .hito {
+        margin-bottom: 120px;
+        position: relative;
+    }
+
+    .punto-ritual {
+        position: absolute;
+        left: -61px;
+        top: 25px;
+        width: 18px;
+        height: 18px;
+        background: #ff0000;
+        border-radius: 50%;
+        box-shadow: 0 0 15px #ff0000;
+    }
+
+    .anio-texto {
+        font-family: 'Metal Mania', cursive;
+        font-size: 4rem;
+        color: #333;
+        display: block;
+        line-height: 1;
+        transition: 0.3s;
+    }
+
+    .hito:hover .anio-texto {
+        color: #fff;
+        text-shadow: 0 0 10px #ff0000;
+    }
+
+    /* TARJETAS */
+    .hito-card {
+        background: rgba(10, 10, 10, 0.9) !important;
+        border-left: 4px solid #ff0000;
+        padding: 30px;
+        backdrop-filter: blur(5px);
+    }
+
+    .img-abismo {
+        width: 100%;
+        filter: grayscale(1) brightness(0.6);
+        transition: 0.5s;
+        border: 1px solid #222;
+    }
+
+    .hito:hover .img-abismo {
+        filter: grayscale(0) brightness(1);
+    }
+
+    .hito-descripcion {
+        color: #aaa;
+        font-family: 'Courier New', monospace;
+        line-height: 1.6;
+        margin-top: 20px;
+        border-top: 1px solid #222;
+        padding-top: 15px;
+    }
+</style>
+
+<div class="abismo-page-wrapper">
+    <section class="abismo-container">
+        
+        <div style="text-align: center; margin-bottom: 60px;">
+          
+            <h1 class="title-metal-abismo">EL ABISMO</h1>   
+                     
+            <p class="subtitle-archivo">// CRONOLOGÍA DE LA INTERFERENCIA // NOISE CORE</p>
+        </div>
+
+        <div class="timeline">
+            {% for hito in hitos %}
+            <div class="hito">
+                <div class="punto-ritual"></div>
+                
+                <div class="hito-wrapper">
+                    <span class="anio-texto">{{ hito.anio }}</span>
+
+                    <article class="hito-card">
+                        <h3 style="color: #fff; font-family: 'Metal Mania', cursive; font-size: 2.5rem; margin-bottom: 20px;">
+                            {{ hito.titulo|upper }}
+                        </h3>
+
+                        {% if hito.imagen %}
+                        <div style="margin-bottom: 20px; overflow: hidden;">
+                            <img src="{{ hito.imagen.url }}" alt="{{ hito.titulo }}" class="img-abismo">
+                        </div>
+                        {% endif %}
+
+                        <div class="hito-descripcion">
+                            <span style="color: #ff0000; font-weight: bold;">></span> {{ hito.descripcion }}
+                        </div>
+                    </article>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}
